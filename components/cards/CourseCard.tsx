@@ -1,0 +1,87 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Clock, Signal } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { MotionCard } from "@/components/ui/MotionCard";
+import type { Course } from "@/types";
+
+interface CourseCardProps {
+  course: Course;
+  index?: number;
+  /** Above-the-fold cards skip lazy loading to protect LCP. */
+  priority?: boolean;
+}
+
+export function CourseCard({ course, index = 0, priority = false }: CourseCardProps) {
+  return (
+    <MotionCard index={index}>
+      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-brand-200">
+        <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+          <Image
+            src={course.image}
+            alt={`${course.title} course at Dream Placers Academy`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+          />
+        </div>
+
+        <div className="flex flex-1 flex-col p-6 md:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <Badge tone="brand">{course.category}</Badge>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-all duration-500 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white">
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </span>
+          </div>
+
+          <h3 className="mt-5 text-xl font-bold tracking-tight text-ink">
+            {course.title}
+          </h3>
+          <p className="mt-3 text-[0.925rem] leading-relaxed text-body">
+            {course.tagline}
+          </p>
+
+          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5" aria-hidden />
+              <dt className="sr-only">Duration</dt>
+              <dd className="font-semibold text-ink">{course.duration}</dd>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Signal className="h-3.5 w-3.5" aria-hidden />
+              <dt className="sr-only">Level</dt>
+              <dd className="font-semibold text-ink">{course.level}</dd>
+            </div>
+          </dl>
+
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {course.technologies.slice(0, 4).map((tech) => (
+              <li key={tech}>
+                <Badge>{tech}</Badge>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto flex items-center gap-5 pt-6">
+            <Link
+              href={`/courses/${course.slug}`}
+              className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
+            >
+              Learn more
+              <span className="sr-only"> about {course.title}</span>
+            </Link>
+            <Link
+              href={`/contact?course=${course.slug}`}
+              className="text-sm font-semibold text-brand-600 underline-offset-4 hover:underline"
+            >
+              Enquire
+              <span className="sr-only"> about {course.title}</span>
+            </Link>
+          </div>
+        </div>
+      </article>
+    </MotionCard>
+  );
+}

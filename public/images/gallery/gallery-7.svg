@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" role="img" aria-label="Gallery image 7">
+<defs><filter id="b17" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="86"/></filter></defs>
+<rect width="1200" height="1500" fill="#eff6ff"/>
+<g filter="url(#b17)"><circle cx="521" cy="1093" r="189" fill="#dbeafe" opacity="0.41"/><circle cx="285" cy="1192" r="406" fill="#3b82f6" opacity="0.12"/><circle cx="547" cy="117" r="154" fill="#dbeafe" opacity="0.15"/><circle cx="529" cy="620" r="406" fill="#3b82f6" opacity="0.35"/><circle cx="559" cy="279" r="456" fill="#dbeafe" opacity="0.17"/></g>
+<line x1="0" y1="300" x2="1200" y2="300" stroke="#3b82f6" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="600" x2="1200" y2="600" stroke="#3b82f6" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="900" x2="1200" y2="900" stroke="#3b82f6" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="1200" x2="1200" y2="1200" stroke="#3b82f6" stroke-opacity="0.07" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="1199" height="1499" fill="none" stroke="#3b82f6" stroke-opacity="0.1"/>
+</svg>
