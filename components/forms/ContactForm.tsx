@@ -3,10 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field, fieldControlClass } from "@/components/forms/Field";
 import { premiumEase } from "@/lib/motion";
+import { whatsappEnquiryHref } from "@/lib/utils";
 import {
   emptyEnquiry,
   validateEnquiry,
@@ -19,29 +20,48 @@ interface ContactFormProps {
   courses: Pick<Course, "slug" | "title">[];
 }
 
-type Status = "idle" | "submitting" | "success";
+type Status = "idle" | "submitting" | "success" | "error";
 
 /**
- * Phase 1: validates and simulates submission locally. `submitEnquiry` is the
- * single seam — replacing its body with a POST to /api/enquiries is the whole
- * migration, and no markup below changes.
+ * Posts to the existing Formspree endpoint carried over from the old site,
+ * using the same field names (`name`, `mobile`, `course`) so submissions keep
+ * landing in the same inbox with no Formspree-side changes.
+ *
+ * This function is the only transport seam: swapping it for `POST /api/enquiries`
+ * when the Node/Express backend lands leaves the rest of the component alone.
  */
-async function submitEnquiry(values: EnquiryFormValues): Promise<void> {
-  console.info("Enquiry captured (Phase 1, not persisted):", values);
-  await new Promise((resolve) => setTimeout(resolve, 900));
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mjkazqlj";
+
+async function submitEnquiry(
+  values: EnquiryFormValues,
+  courseTitle: string,
+): Promise<void> {
+  const response = await fetch(FORMSPREE_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: values.name,
+      mobile: values.mobile,
+      email: values.email || undefined,
+      course: courseTitle,
+      message: values.message || undefined,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Enquiry submission failed with status ${response.status}`);
+  }
 }
 
 export function ContactForm({ courses }: ContactFormProps) {
   const searchParams = useSearchParams();
   const presetCourse = searchParams.get("course") ?? "";
-  const isDemoIntent = searchParams.get("intent") === "demo";
 
   const [values, setValues] = useState<EnquiryFormValues>({
     ...emptyEnquiry,
     course: courses.some((course) => course.slug === presetCourse)
       ? presetCourse
       : "",
-    message: isDemoIntent ? "I would like to book a free demo session." : "",
   });
   const [errors, setErrors] = useState<EnquiryFormErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -62,16 +82,25 @@ export function ContactForm({ courses }: ContactFormProps) {
     if (Object.keys(nextErrors).length > 0) return;
 
     setStatus("submitting");
-    await submitEnquiry(values);
-    setStatus("success");
-    setValues(emptyEnquiry);
+
+    try {
+      const courseTitle =
+        courses.find((course) => course.slug === values.course)?.title ??
+        values.course;
+
+      await submitEnquiry(values, courseTitle);
+      setStatus("success");
+      setValues(emptyEnquiry);
+    } catch {
+      setStatus("error");
+    }
   };
 
   const describedBy = (key: keyof EnquiryFormValues) =>
     errors[key] ? `${key}-error` : undefined;
 
   return (
-    <div className="relative rounded-[2rem] border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)] md:p-10">
+    <div className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-lift)] md:p-9">
       <AnimatePresence>
         {status === "success" ? (
           <motion.div
@@ -79,62 +108,68 @@ export function ContactForm({ courses }: ContactFormProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: premiumEase }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-white/95 p-8 text-center backdrop-blur-sm"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-2xl bg-white/97 p-8 text-center backdrop-blur-sm"
             role="status"
           >
             <CheckCircle2 className="h-12 w-12 text-emerald-500" aria-hidden />
-            <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
-              Enquiry received
+            <h3 className="text-2xl font-bold tracking-tight text-ink">
+              Thank you — we&apos;ve got your details
             </h3>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-              A counsellor will call you within one working day. If it is
-              urgent, WhatsApp us and we will respond sooner.
+            <p className="max-w-sm text-sm leading-relaxed text-body">
+              Our team will call you shortly to discuss the course, batch
+              timings and fees. For a faster reply, message us on WhatsApp.
             </p>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setStatus("idle")}
-            >
+            <Button variant="secondary" size="sm" onClick={() => setStatus("idle")}>
               Send another enquiry
             </Button>
           </motion.div>
         ) : null}
       </AnimatePresence>
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="name" label="Full name" required error={errors.name}>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              placeholder="Your name"
-              value={values.name}
-              onChange={(event) => update("name", event.target.value)}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={describedBy("name")}
-              className={fieldControlClass}
-            />
-          </Field>
+      <h2 className="text-xl font-bold tracking-tight text-ink">
+        Share Your Details
+      </h2>
+      <p className="mt-2 text-sm text-body">
+        Tell us how to reach you and which course interests you.
+      </p>
 
-          <Field id="phone" label="Phone" required error={errors.phone}>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="+91 98765 43210"
-              value={values.phone}
-              onChange={(event) => update("phone", event.target.value)}
-              aria-invalid={Boolean(errors.phone)}
-              aria-describedby={describedBy("phone")}
-              className={fieldControlClass}
-            />
-          </Field>
-        </div>
+      <form onSubmit={handleSubmit} noValidate className="mt-7 flex flex-col gap-5">
+        <Field id="name" label="Full Name" required error={errors.name}>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Enter your full name"
+            value={values.name}
+            onChange={(event) => update("name", event.target.value)}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={describedBy("name")}
+            className={fieldControlClass}
+          />
+        </Field>
 
-        <Field id="email" label="Email" required error={errors.email}>
+        <Field id="mobile" label="Contact Number" required error={errors.mobile}>
+          <input
+            id="mobile"
+            name="mobile"
+            type="tel"
+            autoComplete="tel"
+            placeholder="Enter your phone number"
+            value={values.mobile}
+            onChange={(event) => update("mobile", event.target.value)}
+            aria-invalid={Boolean(errors.mobile)}
+            aria-describedby={describedBy("mobile")}
+            className={fieldControlClass}
+          />
+        </Field>
+
+        <Field
+          id="email"
+          label="Email"
+          error={errors.email}
+          hint="Optional — we will call you on the number above."
+        >
           <input
             id="email"
             name="email"
@@ -149,12 +184,7 @@ export function ContactForm({ courses }: ContactFormProps) {
           />
         </Field>
 
-        <Field
-          id="course"
-          label="Programme of interest"
-          required
-          error={errors.course}
-        >
+        <Field id="course" label="Course of Interest" required error={errors.course}>
           <select
             id="course"
             name="course"
@@ -164,7 +194,7 @@ export function ContactForm({ courses }: ContactFormProps) {
             aria-describedby={describedBy("course")}
             className={fieldControlClass}
           >
-            <option value="">Select a programme</option>
+            <option value="">Select a course</option>
             {courses.map((course) => (
               <option key={course.slug} value={course.slug}>
                 {course.title}
@@ -176,27 +206,45 @@ export function ContactForm({ courses }: ContactFormProps) {
         <Field
           id="message"
           label="Message"
-          error={errors.message}
           hint="Optional. Tell us your background and what you are aiming for."
         >
           <textarea
             id="message"
             name="message"
-            rows={4}
-            placeholder="I am a final-year student looking to move into backend development…"
+            rows={3}
+            placeholder="I'm a final-year student looking to move into development…"
             value={values.message}
             onChange={(event) => update("message", event.target.value)}
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={describedBy("message")}
             className={`${fieldControlClass} resize-y`}
           />
         </Field>
+
+        {status === "error" ? (
+          <p
+            role="alert"
+            className="flex items-start gap-2.5 rounded-xl bg-red-50 p-4 text-sm text-red-700"
+          >
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            <span>
+              Something went wrong sending your enquiry. Please try again, or{" "}
+              <a
+                href={whatsappEnquiryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-2"
+              >
+                message us on WhatsApp
+              </a>
+              .
+            </span>
+          </p>
+        ) : null}
 
         <Button
           type="submit"
           size="lg"
           disabled={status === "submitting"}
-          className="mt-2 w-full sm:w-auto sm:self-start"
+          className="mt-1 w-full"
         >
           {status === "submitting" ? (
             <>
@@ -206,7 +254,7 @@ export function ContactForm({ courses }: ContactFormProps) {
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden />
-              Send enquiry
+              Submit
             </>
           )}
         </Button>

@@ -1,11 +1,7 @@
 import { MapPin, Navigation } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { mapsUrl, siteConfig } from "@/data/site";
 
 const { address } = siteConfig;
-
-const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${address.line1}, ${address.line2}, ${address.city} ${address.pincode}`,
-)}`;
 
 /**
  * Phase 1 stands in for the embedded map. Swapping this for a Google Maps
