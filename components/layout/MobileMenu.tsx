@@ -77,7 +77,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    className="block py-4 font-display text-2xl font-medium tracking-tight text-ink"
+                    className="block py-4 text-2xl font-medium tracking-tight text-ink"
                   >
                     {link.label}
                   </Link>

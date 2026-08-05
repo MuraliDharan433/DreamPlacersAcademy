@@ -14,7 +14,7 @@ export default function NotFound() {
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand-600">
           404
         </p>
-        <h1 className="mt-6 max-w-2xl text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-ink">
+        <h1 className="mt-6 max-w-2xl text-[clamp(2.5rem,7vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
           This page could not be found
         </h1>
         <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">

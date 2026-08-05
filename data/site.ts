@@ -33,6 +33,39 @@ export const whatsappMessage =
 /** Google Maps listing from the old site's address link. */
 export const mapsUrl = "https://share.google/lvzzKzvQyRuc04fh4";
 
+/**
+ * Areas the institute serves. Used for `areaServed` in the LocalBusiness
+ * schema and for the locations section — both signals that help the site
+ * surface for "IT training institute near <place>" searches across Tamil Nadu.
+ *
+ * Only list places you genuinely serve. Inventing branch locations you do not
+ * operate is treated by Google as spam and can get a listing suppressed.
+ */
+export const serviceAreas = {
+  primary: "Chennai",
+  neighbourhoods: [
+    "Santhospuram",
+    "Velachery",
+    "Tambaram",
+    "Chromepet",
+    "Pallikaranai",
+    "Medavakkam",
+    "Guduvanchery",
+    "Perungalathur",
+  ],
+  /** Students commonly travel or attend online from these Tamil Nadu cities. */
+  cities: [
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Tiruchirappalli",
+    "Salem",
+    "Tirunelveli",
+    "Erode",
+    "Vellore",
+  ],
+} as const;
+
 export const primaryNav: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },

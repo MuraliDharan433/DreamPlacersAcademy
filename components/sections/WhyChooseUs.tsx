@@ -14,10 +14,8 @@ export function WhyChooseUs({ features }: WhyChooseUsProps) {
       <Container>
         <SectionHeading
           eyebrow="What We Stand For"
-          align="center"
           title="Why Choose Us"
           description="At Dream Placers Academy, we are committed to transforming your career with expert-led training and hands-on learning. Our courses equip you with the latest industry skills, practical knowledge, and real-world experience — with personalised guidance and a focus on placement readiness."
-          className="mx-auto items-center text-center"
         />
 
         <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

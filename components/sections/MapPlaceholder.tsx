@@ -18,14 +18,14 @@ export function MapPlaceholder() {
       />
 
       <div className="relative flex h-64 flex-col items-center justify-center gap-4 px-6 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-[0_10px_28px_-8px_rgb(37_99_235/0.7)]">
+        <span className="flex h-12 w-12 items-center justify-center rounded-3xl bg-brand-600 text-white shadow-[0_10px_28px_-8px_rgb(37_99_235/0.7)]">
           <MapPin className="h-5 w-5" aria-hidden />
         </span>
         <p className="text-sm font-medium text-ink">
           {address.line2}, {address.city}
         </p>
         <a
-          href={directionsUrl}
+          href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-slate-50"

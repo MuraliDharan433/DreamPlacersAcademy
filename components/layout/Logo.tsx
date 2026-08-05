@@ -15,11 +15,11 @@ export function Logo({ tone = "light", className }: LogoProps) {
         width={44}
         height={44}
         priority
-        className="h-10 w-10 rounded-full object-cover ring-2 ring-brand-600"
+        className="h-8 w-8 rounded-full object-cover ring-2 ring-brand-600 sm:h-10 sm:w-10"
       />
       <span
         className={cn(
-          "text-[1.05rem] font-bold leading-tight tracking-tight",
+          "font-display text-[0.9rem] font-semibold leading-tight tracking-tight sm:text-[1.05rem]",
           tone === "dark" ? "text-white" : "text-navy",
         )}
       >

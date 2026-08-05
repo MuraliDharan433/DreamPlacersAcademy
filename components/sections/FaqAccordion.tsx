@@ -34,7 +34,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
               >
                 <span
                   className={cn(
-                    "font-display text-lg font-medium tracking-tight transition-colors duration-300 md:text-xl",
+                    "text-lg font-medium tracking-tight transition-colors duration-300 md:text-xl",
                     open ? "text-brand-700" : "text-ink",
                   )}
                 >

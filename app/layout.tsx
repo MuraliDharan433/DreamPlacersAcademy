@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "@/styles/globals.css";
 
 import { siteConfig } from "@/data/site";
@@ -9,11 +9,18 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
-/** One family throughout — weight carries the hierarchy. */
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+});
+
+/** Display face for headings; Inter carries all body copy. */
+const sora = Sora({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600", "700"],
+  variable: "--font-sora",
 });
 
 const title = "Best IT Training Institute in Chennai | Dream Placers Academy";
@@ -46,20 +53,35 @@ export const metadata: Metadata = {
     title,
     description:
       "Job-oriented IT courses in Full-Stack, DevOps, Testing and Data Analytics with real placement support. Learn. Build. Get Placed.",
-    images: ["/assets/Images/Logo Image.png"],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description:
       "Job-oriented IT courses in Full-Stack, DevOps, Testing and Data Analytics with real placement support in Chennai.",
-    images: ["/assets/Images/Logo Image.png"],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "education",
+  other: {
+    // Legacy geo tags. Minor signals today, but harmless and still parsed by
+    // some local directories and aggregators.
+    "geo.region": "IN-TN",
+    "geo.placename": "Chennai, Tamil Nadu",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a192f",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -68,7 +90,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <body className="antialiased">
         <a
           href="#main"

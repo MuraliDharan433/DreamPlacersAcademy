@@ -34,6 +34,27 @@ export async function getCourseSlugs(): Promise<string[]> {
   return all.map((course) => course.slug);
 }
 
+/**
+ * Courses to suggest alongside `slug`. Same-category courses first, then
+ * anything else, so the list is always full even for a lone category.
+ */
+export async function getRelatedCourses(
+  slug: string,
+  limit = 3,
+): Promise<Course[]> {
+  const all = await getCourses();
+  const current = all.find((course) => course.slug === slug);
+  if (!current) return [];
+
+  const others = all.filter((course) => course.slug !== slug);
+  const sameCategory = others.filter(
+    (course) => course.category === current.category,
+  );
+  const rest = others.filter((course) => course.category !== current.category);
+
+  return [...sameCategory, ...rest].slice(0, limit);
+}
+
 export async function getFaqs(): Promise<Faq[]> {
   return resolve(faqs);
 }

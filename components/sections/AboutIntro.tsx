@@ -4,16 +4,20 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
+interface AboutIntroProps {
+  tone?: "light" | "muted";
+}
+
 /** About copy carried over from the existing home page, word for word. */
-export function AboutIntro() {
+export function AboutIntro({ tone = "muted" }: AboutIntroProps) {
   return (
-    <Section tone="muted" id="about">
+    <Section tone={tone} id="about">
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading eyebrow="Who We Are" title="About Us" />
 
-            <div className="mt-7 flex flex-col gap-5 text-[0.975rem] leading-relaxed text-body">
+            <div className="mt-7 flex flex-col gap-5 text-[0.975rem] leading-relaxed text-slate-600">
               <Reveal>
                 <p>
                   <b className="font-semibold text-brand-600">

@@ -6,59 +6,78 @@ import { siteConfig } from "@/data/site";
 export const metadata = createMetadata({
   title: "Privacy Policy",
   description:
-    "What information we collect through this website, why we collect it, and how long we keep it.",
+    "What information Dream Placers Academy collects through this website, why we collect it, and how you can ask us to change or remove it.",
   path: "/privacy",
 });
 
+/**
+ * DRAFT — review with your legal advisor before launch.
+ *
+ * Deliberately free of invented retention periods and figures. Where a
+ * specific duration belongs, the text says so rather than guessing one.
+ */
 const clauses: LegalClause[] = [
   {
     heading: "What we collect",
     paragraphs: [
-      "When you submit an enquiry or book a demo, we collect the details you type into the form: your name, email address, phone number, the programme you are interested in, and any message you choose to add.",
-      "We also collect basic, aggregated analytics about how the site is used — pages visited and rough traffic sources. This is not tied to your identity.",
+      "When you submit the enquiry form or contact us through this website, we collect the details you provide: your name, contact number, email address if you choose to give one, the course you are interested in, and any message you add.",
+      "If you contact us on WhatsApp, we hold that conversation in the same way as any other message you send us.",
     ],
   },
   {
     heading: "Why we collect it",
     paragraphs: [
-      "Your contact details are used for one purpose: so a counsellor can respond to your enquiry and, if you enrol, administer your admission.",
+      "Your contact details are used so that our team can respond to your enquiry and, if you enrol, administer your admission and training.",
     ],
     bullets: [
-      "Responding to enquiries and scheduling demo sessions",
-      "Sending batch schedules and fee information you have asked for",
+      "Responding to enquiries about courses, fees and batch timings",
+      "Scheduling counselling calls and demo sessions",
       "Maintaining student records once you enrol",
-      "Improving the website based on aggregated usage patterns",
+      "Providing placement support, where you have asked for it",
     ],
   },
   {
     heading: "What we do not do",
     paragraphs: [
-      "We do not sell, rent or trade your personal information to third parties. We do not share enquiry details with other training institutes, recruiters or advertising networks.",
-      "We do not send marketing messages to people who have only made an enquiry unless they have separately opted in.",
+      "We do not sell, rent or trade your personal information. We do not share your enquiry details with other training institutes, recruiters or advertising networks.",
+      "We do not send marketing messages to people who have only made an enquiry unless they have separately agreed to receive them.",
+    ],
+  },
+  {
+    heading: "Sharing with employers",
+    paragraphs: [
+      "As part of placement support we may share your resume and profile with prospective employers. We do this only with your knowledge, and only for roles you have agreed to be considered for.",
     ],
   },
   {
     heading: "How long we keep it",
     paragraphs: [
-      "Enquiry records are retained for 24 months and then deleted. Student records are retained for seven years after course completion, because placement support and certificate verification both depend on them.",
+      "We keep enquiry records only as long as they are useful for responding to you, and student records for as long as we need them to support certification, verification and placement assistance. You can ask us to delete your details at any time.",
     ],
   },
   {
     heading: "Your rights",
     paragraphs: [
-      `You can ask us what we hold about you, ask for it to be corrected, or ask for it to be deleted. Write to ${siteConfig.email} and we will respond within 30 days. Deletion requests are honoured unless we are legally required to retain a record.`,
+      `You can ask us what information we hold about you, ask for it to be corrected, or ask for it to be deleted. Write to ${siteConfig.email} or call us and we will act on your request, unless we are legally required to retain a record.`,
     ],
   },
   {
-    heading: "Cookies",
+    heading: "Cookies and analytics",
     paragraphs: [
-      "This website uses only functional cookies required for it to work correctly. We do not run advertising trackers or third-party marketing pixels.",
+      "This website uses only the cookies required for it to function correctly. We do not run advertising trackers or third-party marketing pixels.",
+      "The enquiry form is submitted through Formspree, which processes the message on our behalf so that it reaches our inbox.",
     ],
   },
   {
     heading: "Changes to this policy",
     paragraphs: [
-      "If this policy changes materially, we will update the date at the top of this page and, where the change affects existing students, notify them by email.",
+      "If this policy changes, we will update the date shown at the top of this page. Where a change affects current students, we will tell them directly.",
+    ],
+  },
+  {
+    heading: "Contact",
+    paragraphs: [
+      `For any question about this policy, contact us at ${siteConfig.email} or on ${siteConfig.phoneDisplay}.`,
     ],
   },
 ];
@@ -69,9 +88,9 @@ export default function PrivacyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy Policy"
-        description="Written to be read rather than skipped. It covers what this website collects, why, and what you can ask us to do about it."
+        description="What this website collects, why, and what you can ask us to do about it."
       />
-      <LegalContent updated="5 August 2026" clauses={clauses} />
+      <LegalContent updated="August 2026" clauses={clauses} />
     </>
   );
 }

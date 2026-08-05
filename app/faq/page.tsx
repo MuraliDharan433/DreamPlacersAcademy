@@ -7,9 +7,9 @@ import { createMetadata, faqJsonLd } from "@/lib/seo";
 import { getFaqs } from "@/lib/api";
 
 export const metadata = createMetadata({
-  title: "FAQ",
+  title: "Frequently Asked Questions",
   description:
-    "Admissions, fees, course format and placement support — answered plainly.",
+    "Admissions, fees, batch timings, course format and placement support at Dream Placers Academy — answered plainly.",
   path: "/faq",
 });
 
@@ -21,8 +21,8 @@ export default async function FaqPage() {
     <>
       <PageHeader
         eyebrow="FAQ"
-        title="The questions we get asked before every batch"
-        description="Grouped by topic, answered without marketing language. If yours is not here, call us and ask it directly."
+        title="Questions we get asked before every batch"
+        description="Grouped by topic and answered without marketing language. If your question is not here, call or WhatsApp us and ask it directly."
       />
 
       <Section size="compact">
@@ -46,7 +46,7 @@ export default async function FaqPage() {
 
       <CallToAction
         title="Still deciding? Ask us anything"
-        description="A counsellor will talk through fees, batch timings and whether the programme is honestly the right fit for your background."
+        description="Message us on WhatsApp and our team will talk you through fees, batch timings and whether a course honestly fits your background."
       />
 
       <script

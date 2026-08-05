@@ -38,7 +38,7 @@ export function PageHeader({
           as="h1"
           immediate
           text={title}
-          className="mt-6 max-w-4xl font-display text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink"
+          className="mt-6 max-w-4xl text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink"
         />
 
         <Reveal delay={0.25}>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Project 5 preview">
-<defs><filter id="b9" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="54"/></filter></defs>
-<rect width="1200" height="750" fill="#eef2ff"/>
-<g filter="url(#b9)"><circle cx="648" cy="25" r="275" fill="#c7d2fe" opacity="0.24"/><circle cx="626" cy="444" r="242" fill="#4f46e5" opacity="0.41"/><circle cx="682" cy="133" r="181" fill="#c7d2fe" opacity="0.28"/><circle cx="71" cy="75" r="183" fill="#4f46e5" opacity="0.26"/><circle cx="600" cy="202" r="112" fill="#c7d2fe" opacity="0.35"/></g>
-<line x1="0" y1="150" x2="1200" y2="150" stroke="#4f46e5" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="300" x2="1200" y2="300" stroke="#4f46e5" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="450" x2="1200" y2="450" stroke="#4f46e5" stroke-opacity="0.07" stroke-width="1"/><line x1="0" y1="600" x2="1200" y2="600" stroke="#4f46e5" stroke-opacity="0.07" stroke-width="1"/>
-<rect x="0.5" y="0.5" width="1199" height="749" fill="none" stroke="#4f46e5" stroke-opacity="0.1"/>
-</svg>

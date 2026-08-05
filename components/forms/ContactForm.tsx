@@ -100,7 +100,7 @@ export function ContactForm({ courses }: ContactFormProps) {
     errors[key] ? `${key}-error` : undefined;
 
   return (
-    <div className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-lift)] md:p-9">
+    <div className="relative rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-lift)] md:p-9">
       <AnimatePresence>
         {status === "success" ? (
           <motion.div
@@ -108,14 +108,14 @@ export function ContactForm({ courses }: ContactFormProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: premiumEase }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-2xl bg-white/97 p-8 text-center backdrop-blur-sm"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-3xl bg-white/97 p-8 text-center backdrop-blur-sm"
             role="status"
           >
             <CheckCircle2 className="h-12 w-12 text-emerald-500" aria-hidden />
-            <h3 className="text-2xl font-bold tracking-tight text-ink">
+            <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
               Thank you — we&apos;ve got your details
             </h3>
-            <p className="max-w-sm text-sm leading-relaxed text-body">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
               Our team will call you shortly to discuss the course, batch
               timings and fees. For a faster reply, message us on WhatsApp.
             </p>
@@ -126,10 +126,10 @@ export function ContactForm({ courses }: ContactFormProps) {
         ) : null}
       </AnimatePresence>
 
-      <h2 className="text-xl font-bold tracking-tight text-ink">
+      <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
         Share Your Details
       </h2>
-      <p className="mt-2 text-sm text-body">
+      <p className="mt-2 text-sm text-slate-600">
         Tell us how to reach you and which course interests you.
       </p>
 

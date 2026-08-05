@@ -45,7 +45,7 @@ export function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-cyan-accent" aria-hidden />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-slate-300 transition-colors hover:text-white"
+                  className="break-all text-slate-300 transition-colors hover:text-white"
                 >
                   {siteConfig.email}
                 </a>
@@ -59,7 +59,7 @@ export function Footer() {
           >
             {footerNav.map((group) => (
               <div key={group.title}>
-                <h2 className="font-display text-sm font-semibold tracking-tight text-white">
+                <h2 className="text-sm font-semibold tracking-tight text-white">
                   {group.title}
                 </h2>
                 <ul className="mt-5 space-y-3">

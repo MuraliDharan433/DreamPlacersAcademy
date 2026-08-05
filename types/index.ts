@@ -13,6 +13,13 @@ export interface CourseModule {
   topics: string[];
 }
 
+/** A capstone or portfolio build the student completes during the course. */
+export interface CourseProject {
+  title: string;
+  description: string;
+  stack: string[];
+}
+
 export interface Course extends Entity {
   slug: string;
   title: string;
@@ -28,6 +35,12 @@ export interface Course extends Entity {
   highlights: string[];
   outcomes: string[];
   curriculum: CourseModule[];
+  /** Who the course suits — the most common pre-enrolment question. */
+  whoIsThisFor: string[];
+  prerequisites: string[];
+  /** Job titles the course prepares you to apply for. */
+  careerRoles: string[];
+  projects: CourseProject[];
   featured: boolean;
   category: string;
 }

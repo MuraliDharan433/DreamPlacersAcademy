@@ -15,7 +15,7 @@ interface CourseCardProps {
 export function CourseCard({ course, index = 0, priority = false }: CourseCardProps) {
   return (
     <MotionCard index={index}>
-      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-brand-200">
+      <article className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-brand-200 focus-within:ring-2 focus-within:ring-brand-600 focus-within:ring-offset-2">
         <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
           <Image
             src={course.image}
@@ -36,10 +36,10 @@ export function CourseCard({ course, index = 0, priority = false }: CourseCardPr
             </span>
           </div>
 
-          <h3 className="mt-5 text-xl font-bold tracking-tight text-ink">
+          <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-ink">
             {course.title}
           </h3>
-          <p className="mt-3 text-[0.925rem] leading-relaxed text-body">
+          <p className="mt-3 text-[0.925rem] leading-relaxed text-slate-600">
             {course.tagline}
           </p>
 
@@ -65,16 +65,23 @@ export function CourseCard({ course, index = 0, priority = false }: CourseCardPr
           </ul>
 
           <div className="mt-auto flex items-center gap-5 pt-6">
+            {/*
+              Stretched link: `after:absolute after:inset-0` grows this single
+              anchor to cover the whole card, so clicking anywhere opens the
+              course. Keeps one focusable link per card and avoids nesting
+              anchors, which is invalid HTML.
+            */}
             <Link
               href={`/courses/${course.slug}`}
-              className="text-sm font-semibold text-ink underline-offset-4 hover:underline"
+              className="text-sm font-semibold text-ink underline-offset-4 after:absolute after:inset-0 after:z-0 after:content-[''] hover:underline focus-visible:outline-none"
             >
               Learn more
               <span className="sr-only"> about {course.title}</span>
             </Link>
+            {/* Sits above the stretched overlay so it stays independently clickable. */}
             <Link
               href={`/contact?course=${course.slug}`}
-              className="text-sm font-semibold text-brand-600 underline-offset-4 hover:underline"
+              className="relative z-10 text-sm font-semibold text-brand-600 underline-offset-4 hover:underline"
             >
               Enquire
               <span className="sr-only"> about {course.title}</span>

@@ -6,10 +6,6 @@ const staticRoutes = [
   { path: "/", priority: 1 },
   { path: "/about", priority: 0.8 },
   { path: "/courses", priority: 0.9 },
-  { path: "/placements", priority: 0.9 },
-  { path: "/projects", priority: 0.7 },
-  { path: "/testimonials", priority: 0.6 },
-  { path: "/gallery", priority: 0.5 },
   { path: "/faq", priority: 0.6 },
   { path: "/contact", priority: 0.8 },
   { path: "/privacy", priority: 0.3 },
@@ -27,11 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: route.priority,
     })),
+    // Course pages carry the commercial keywords, so they rank above 0.7.
     ...slugs.map((slug) => ({
       url: `${siteConfig.url}/courses/${slug}`,
       lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.8,
     })),
   ];
 }

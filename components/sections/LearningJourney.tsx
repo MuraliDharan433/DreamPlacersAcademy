@@ -11,8 +11,8 @@ interface LearningJourneyProps {
 }
 
 /**
- * Scroll-linked step track. The connecting rule draws itself as you scroll and
- * each step fades in behind it. Scaled rather than resized, so the whole
+ * Scroll-linked timeline: a vertical rule fills as you scroll and each step
+ * fades in beside it. The rule is scaled rather than resized so the whole
  * animation stays on the compositor.
  */
 export function LearningJourney({ steps }: LearningJourneyProps) {
@@ -24,15 +24,15 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
       if (line) {
         gsap.fromTo(
           line,
-          { scaleX: 0 },
+          { scaleY: 0 },
           {
-            scaleX: 1,
+            scaleY: 1,
             ease: "none",
-            transformOrigin: "left center",
+            transformOrigin: "top center",
             scrollTrigger: {
               trigger: element,
-              start: "top 70%",
-              end: "bottom 75%",
+              start: "top 65%",
+              end: "bottom 80%",
               scrub: 0.5,
             },
           },
@@ -48,7 +48,7 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
             y: 0,
             duration: 0.7,
             ease: "power3.out",
-            scrollTrigger: { trigger: item, start: "top 85%", once: true },
+            scrollTrigger: { trigger: item, start: "top 82%", once: true },
           },
         );
       });
@@ -57,50 +57,59 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
   );
 
   return (
-    <Section tone="dark" id="journey">
+    <Section tone="dark" id="journey" size="spacious">
       <div aria-hidden className="grid-lines absolute inset-0 opacity-30" />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-0 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-brand-600/25 blur-[130px]"
-      />
 
       <Container className="relative">
         <SectionHeading
           tone="dark"
-          align="center"
           eyebrow="How It Works"
           title="Your Path From Classroom to Career"
-          className="mx-auto"
+          description="Three stages, each with an outcome you can point at before the next one begins."
         />
 
-        <div ref={scope} className="relative mt-20">
-          {/* Connecting rule, desktop only — mirrors the old site's step track. */}
+        <div ref={scope} className="relative mt-20 pl-10 md:pl-0">
           <div
             aria-hidden
-            className="absolute left-[16%] right-[16%] top-9 hidden h-px bg-white/10 lg:block"
+            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/12 md:left-1/2 md:-translate-x-1/2"
           >
             <span
               data-line
-              className="absolute inset-0 block origin-left bg-gradient-to-r from-cyan-accent to-brand-500"
+              className="absolute inset-0 block w-px origin-top bg-gradient-to-b from-cyan-accent to-brand-600"
             />
           </div>
 
-          <ol className="relative grid gap-8 lg:grid-cols-3">
-            {steps.map((step) => (
+          <ol>
+            {steps.map((step, index) => (
               <li
                 key={step.id}
                 data-step
-                className="will-reveal flex flex-col items-center text-center"
+                className="will-reveal relative pb-14 last:pb-0 md:grid md:grid-cols-2 md:gap-16"
               >
-                <span className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full border border-white/15 bg-navy text-lg font-bold tracking-[0.06em] text-cyan-accent">
-                  {String(step.step).padStart(2, "0")}
+                <span
+                  aria-hidden
+                  className="absolute -left-10 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/20 bg-navy md:left-1/2 md:-translate-x-1/2"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-accent" />
                 </span>
-                <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-slate-400">
-                  {step.description}
-                </p>
+
+                <div
+                  className={
+                    index % 2 === 0
+                      ? "md:col-start-1 md:pr-4 md:text-right"
+                      : "md:col-start-2 md:pl-4"
+                  }
+                >
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300">
+                    {step.duration}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white md:text-3xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-slate-400 md:inline-block">
+                    {step.description}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>

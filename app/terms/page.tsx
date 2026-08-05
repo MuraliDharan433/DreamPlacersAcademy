@@ -6,60 +6,68 @@ import { siteConfig } from "@/data/site";
 export const metadata = createMetadata({
   title: "Terms of Service",
   description:
-    "The terms that apply to using this website and to enrolling in our programmes.",
+    "The terms that apply to using the Dream Placers Academy website and to enrolling in our courses.",
   path: "/terms",
 });
 
+/**
+ * DRAFT — review with your legal advisor before launch.
+ *
+ * Fee, refund and cancellation specifics are deliberately left to the
+ * enrolment agreement rather than invented here. Fill in the exact terms you
+ * actually operate, or keep pointing at the signed agreement.
+ */
 const clauses: LegalClause[] = [
   {
     heading: "Using this website",
     paragraphs: [
       `This website is operated by ${siteConfig.name}. By browsing it or submitting an enquiry, you agree to the terms set out on this page.`,
-      "Course content, written material, project briefs and the design of this site are our intellectual property. You may not redistribute or resell them.",
+      "Course material, project briefs, written content and the design of this site are our intellectual property. You may not redistribute or resell them.",
     ],
   },
   {
-    heading: "Enrolment",
+    heading: "Enquiries and enrolment",
     paragraphs: [
-      "Submitting an enquiry does not reserve a seat. A place is confirmed only once the enrolment agreement is signed and the first instalment is received.",
-      "Batch dates, timings and delivery mode are indicated in good faith and may shift if a batch does not reach the minimum size. If that happens you may move to the next batch or receive a full refund.",
+      "Submitting an enquiry does not reserve a seat and does not create any obligation on either side. A place is confirmed only once enrolment is completed and the agreed fee is received.",
+      "Batch dates, timings and delivery mode are shared in good faith and may change if a batch does not reach its minimum size. If that happens you may move to the next batch or discuss alternatives with us.",
     ],
   },
   {
     heading: "Fees and refunds",
     paragraphs: [
-      "Fees are listed per programme and may be paid in full or in instalments as agreed at enrolment.",
-    ],
-    bullets: [
-      "Full refund if requested within seven days of the first session",
-      "Prorated refund against completed modules up to the halfway point of the programme",
-      "No refund after the halfway point, except in documented medical circumstances",
-      "Refunds are processed to the original payment method within 21 working days",
+      "Fees differ by course and are confirmed to you in writing before enrolment. We do not add charges later that were not disclosed at that point.",
+      "Refund and cancellation terms are set out in the enrolment agreement you receive and sign before payment. Please read that document carefully — it, rather than this page, governs any refund.",
     ],
   },
   {
     heading: "Placement support",
     paragraphs: [
-      "Placement assistance is a service, not a guarantee of employment. We commit to resume reviews, mock interviews, partner introductions and interview scheduling for as long as you need them.",
-      "Hiring decisions belong entirely to the employer. Placement statistics published on this site describe past outcomes and are not a promise of future results.",
+      "Placement assistance is a service, not a guarantee of employment. We provide resume preparation, mock interviews and interview guidance, and we introduce candidates to employers where a role matches.",
+      "Hiring decisions belong entirely to the employer. Nothing on this website should be read as a promise of a job, a salary or a particular employer.",
     ],
   },
   {
     heading: "Student conduct",
     paragraphs: [
-      "We expect learners to attend consistently, submit their own work, and treat trainers and peers with respect. Plagiarised submissions or harassment of any kind are grounds for removal from a batch without refund.",
+      "We expect learners to attend consistently, submit their own work, and treat trainers and fellow students with respect. Plagiarism or harassment of any kind may result in removal from a batch.",
     ],
   },
   {
     heading: "Limitation of liability",
     paragraphs: [
-      "Our liability in connection with any programme is limited to the fees you have paid for it. We are not liable for indirect or consequential losses, including lost earnings or missed opportunities.",
+      "Our liability in connection with any course is limited to the fees you have paid for it. We are not liable for indirect or consequential losses, including lost earnings or missed opportunities.",
     ],
   },
   {
     heading: "Governing law",
     paragraphs: [
-      `These terms are governed by the laws of India, and the courts of ${siteConfig.address.city} have exclusive jurisdiction over any dispute arising from them.`,
+      `These terms are governed by the laws of India, and the courts of ${siteConfig.address.city} have jurisdiction over any dispute arising from them.`,
+    ],
+  },
+  {
+    heading: "Contact",
+    paragraphs: [
+      `For any question about these terms, contact us at ${siteConfig.email} or on ${siteConfig.phoneDisplay}.`,
     ],
   },
 ];
@@ -70,9 +78,9 @@ export default function TermsPage() {
       <PageHeader
         eyebrow="Legal"
         title="Terms of Service"
-        description="The agreement between you and us — covering enrolment, fees, refunds and what placement support does and does not promise."
+        description="The agreement between you and us, covering use of this website, enrolment and what placement support does and does not promise."
       />
-      <LegalContent updated="5 August 2026" clauses={clauses} />
+      <LegalContent updated="August 2026" clauses={clauses} />
     </>
   );
 }

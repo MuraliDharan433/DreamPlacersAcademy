@@ -1,6 +1,37 @@
 import type { Course } from "@/types";
 
 /**
+ * Included with every course, so it lives in one place rather than being
+ * repeated six times. Shown on each course detail page.
+ */
+export const courseIncludes: string[] = [
+  "Live instructor-led sessions",
+  "Hands-on real-time project work",
+  "Small batch sizes with individual attention",
+  "Doubt-clearing and one-to-one mentor support",
+  "Resume preparation and profile review",
+  "Mock interviews with feedback",
+  "Course completion certificate",
+  "Placement support until you are hired",
+];
+
+/** Batch formats offered across all courses. */
+export const batchFormats: { label: string; detail: string }[] = [
+  {
+    label: "Weekday batch",
+    detail: "Monday to Friday, morning or evening sessions.",
+  },
+  {
+    label: "Weekend batch",
+    detail: "Saturday and Sunday, built for working professionals.",
+  },
+  {
+    label: "Online or classroom",
+    detail: "Attend at our Chennai campus or join the same session live online.",
+  },
+];
+
+/**
  * Course copy carried over from the existing dreamplacersacademy.com site.
  * `tagline` is the original card description, word for word. Curriculum,
  * highlights and outcomes are drafted for the detail pages — review them
@@ -51,6 +82,42 @@ export const courses: Course[] = [
         topics: ["Git & GitHub", "Debugging", "Deployment", "Portfolio build"],
       },
     ],
+    whoIsThisFor: [
+      "Students and fresh graduates from any degree background",
+      "Designers who want to build what they design",
+      "Career switchers moving into web development",
+      "Anyone who prefers visual, immediately visible results",
+    ],
+    prerequisites: [
+      "Basic computer familiarity",
+      "No prior coding experience needed",
+    ],
+    careerRoles: [
+      "Front-End Developer",
+      "React Developer",
+      "UI Developer",
+      "Web Developer",
+    ],
+    projects: [
+      {
+        title: "Responsive business website",
+        description:
+          "A multi-page marketing site built from a real design file, responsive from 320px up and deployed live.",
+        stack: ["HTML5", "CSS3", "Bootstrap"],
+      },
+      {
+        title: "Interactive dashboard UI",
+        description:
+          "A data dashboard with filtering, sorting and charts, wired to a public API.",
+        stack: ["JavaScript", "React", "REST APIs"],
+      },
+      {
+        title: "E-commerce storefront",
+        description:
+          "Product listing, search, cart and checkout flow with persistent state and routing.",
+        stack: ["React", "React Router", "State management"],
+      },
+    ],
     featured: true,
   },
   {
@@ -95,6 +162,42 @@ export const courses: Course[] = [
       {
         title: "Security & Deployment",
         topics: ["JWT authentication", "Validation", "Postman testing", "Hosting"],
+      },
+    ],
+    whoIsThisFor: [
+      "Students and graduates aiming for backend or API roles",
+      "Front-end developers who want to own the full request cycle",
+      "Anyone who enjoys logic, data and system thinking",
+      "Career switchers targeting server-side development",
+    ],
+    prerequisites: [
+      "Basic programming logic helps but is not required",
+      "Comfort with a computer and file systems",
+    ],
+    careerRoles: [
+      "Backend Developer",
+      "Node.js Developer",
+      "API Developer",
+      "Junior Software Engineer",
+    ],
+    projects: [
+      {
+        title: "Authentication API",
+        description:
+          "Registration, login, password reset and role-based access, secured with JWT and tested end to end.",
+        stack: ["Node.js", "Express", "JWT"],
+      },
+      {
+        title: "Inventory management service",
+        description:
+          "CRUD APIs over a relational schema with validation, pagination, search and error handling.",
+        stack: ["Express", "MySQL", "Postman"],
+      },
+      {
+        title: "Blog platform backend",
+        description:
+          "Posts, comments and file uploads with a document database, deployed and documented.",
+        stack: ["Node.js", "MongoDB", "Mongoose"],
       },
     ],
     featured: true,
@@ -143,6 +246,42 @@ export const courses: Course[] = [
         topics: ["Full application build", "Git workflow", "Deployment", "Mock interviews"],
       },
     ],
+    whoIsThisFor: [
+      "Freshers who want the widest possible set of job openings",
+      "Career switchers committing to a full transition into IT",
+      "Students who want one strong end-to-end portfolio project",
+      "Anyone unsure whether they prefer front-end or back-end work",
+    ],
+    prerequisites: [
+      "No prior coding experience needed",
+      "Around 12–15 hours a week outside class",
+    ],
+    careerRoles: [
+      "Full-Stack Developer",
+      "MERN Stack Developer",
+      "Software Engineer",
+      "Web Application Developer",
+    ],
+    projects: [
+      {
+        title: "Job portal application",
+        description:
+          "Separate recruiter and candidate roles, job posting, applications and dashboards — built and deployed end to end.",
+        stack: ["React", "Node.js", "MongoDB"],
+      },
+      {
+        title: "Learning management system",
+        description:
+          "Course listings, enrolment, progress tracking and an admin panel over a relational schema.",
+        stack: ["React", "Express", "MySQL"],
+      },
+      {
+        title: "Real-time chat application",
+        description:
+          "Authenticated multi-room messaging with live updates and message history.",
+        stack: ["React", "Node.js", "WebSockets"],
+      },
+    ],
     featured: true,
   },
   {
@@ -187,6 +326,42 @@ export const courses: Course[] = [
       {
         title: "API & Reporting",
         topics: ["Postman", "API validation", "Test reports", "Interview preparation"],
+      },
+    ],
+    whoIsThisFor: [
+      "Freshers looking for a strong entry point into IT",
+      "Manual testers moving into automation",
+      "Detail-oriented people who enjoy breaking things properly",
+      "Non-CS graduates wanting a structured, learnable path",
+    ],
+    prerequisites: [
+      "No prior testing or coding experience needed",
+      "Basic computer and English reading comfort",
+    ],
+    careerRoles: [
+      "Software Test Engineer",
+      "QA Engineer",
+      "Automation Test Engineer",
+      "Quality Analyst",
+    ],
+    projects: [
+      {
+        title: "End-to-end regression suite",
+        description:
+          "An automated suite covering the critical journeys of a live web application, using the page object model.",
+        stack: ["Selenium", "Java", "TestNG"],
+      },
+      {
+        title: "API test collection",
+        description:
+          "Validation of an entire REST API — status codes, schemas, auth and negative cases — with automated assertions.",
+        stack: ["Postman", "REST APIs"],
+      },
+      {
+        title: "Test documentation pack",
+        description:
+          "Test plan, test cases and defect reports for a real application, written to the standard a team would accept.",
+        stack: ["Test design", "JIRA"],
       },
     ],
     featured: false,
@@ -235,6 +410,42 @@ export const courses: Course[] = [
         topics: ["AWS core services", "IAM & security", "Kubernetes basics", "Monitoring"],
       },
     ],
+    whoIsThisFor: [
+      "Developers who want to own deployment and infrastructure",
+      "System or IT support engineers moving into cloud roles",
+      "Graduates targeting cloud and platform engineering",
+      "Testers automating their own build and release pipelines",
+    ],
+    prerequisites: [
+      "Basic programming or scripting familiarity",
+      "Comfort working in a terminal — taught from scratch if not",
+    ],
+    careerRoles: [
+      "DevOps Engineer",
+      "Cloud Engineer",
+      "Site Reliability Engineer",
+      "Build & Release Engineer",
+    ],
+    projects: [
+      {
+        title: "Automated CI/CD pipeline",
+        description:
+          "Commit-to-production pipeline with build, test, containerise and deploy stages, plus rollback.",
+        stack: ["Jenkins", "Docker", "Git"],
+      },
+      {
+        title: "Containerised microservices deployment",
+        description:
+          "Multi-service application orchestrated with health checks, scaling and service networking.",
+        stack: ["Docker", "Kubernetes"],
+      },
+      {
+        title: "Cloud infrastructure setup",
+        description:
+          "A secure AWS environment with networking, IAM roles, monitoring and cost awareness built in.",
+        stack: ["AWS", "Linux", "IAM"],
+      },
+    ],
     featured: false,
   },
   {
@@ -279,6 +490,42 @@ export const courses: Course[] = [
       {
         title: "Visualisation & Reporting",
         topics: ["Power BI", "Tableau basics", "Dashboard design", "Case study project"],
+      },
+    ],
+    whoIsThisFor: [
+      "Commerce, statistics and science graduates",
+      "Working professionals who already live in Excel",
+      "Anyone who prefers analysis and insight over building software",
+      "Freshers targeting analyst roles rather than developer roles",
+    ],
+    prerequisites: [
+      "Comfort with basic Excel",
+      "School-level mathematics — no programming needed",
+    ],
+    careerRoles: [
+      "Data Analyst",
+      "Business Analyst",
+      "MIS Executive",
+      "Reporting Analyst",
+    ],
+    projects: [
+      {
+        title: "Sales performance dashboard",
+        description:
+          "An interactive Power BI dashboard over messy multi-source sales data, with drill-downs stakeholders can use.",
+        stack: ["Power BI", "Excel", "SQL"],
+      },
+      {
+        title: "Customer behaviour analysis",
+        description:
+          "Segmentation and retention analysis on a real transactional dataset, presented as a written case study.",
+        stack: ["Python", "pandas", "SQL"],
+      },
+      {
+        title: "End-to-end reporting pipeline",
+        description:
+          "Cleaning, transformation and automated reporting for a recurring business question.",
+        stack: ["SQL", "Python", "Power BI"],
       },
     ],
     featured: false,

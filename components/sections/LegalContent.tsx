@@ -24,7 +24,7 @@ export function LegalContent({ updated, clauses }: LegalContentProps) {
           {clauses.map((clause, index) => (
             <Reveal key={clause.heading} delay={Math.min(index * 0.05, 0.25)}>
               <section>
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                <h2 className="text-2xl font-semibold tracking-tight text-ink">
                   {clause.heading}
                 </h2>
                 {clause.paragraphs.map((paragraph) => (

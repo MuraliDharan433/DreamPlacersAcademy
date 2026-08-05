@@ -1,61 +1,35 @@
 import {
-  getFeaturedCourses,
+  getCourses,
   getFaqs,
-  getHiringPartners,
   getLearningJourney,
-  getPlacementStats,
-  getStudentProjects,
-  getTestimonials,
-  getTrainers,
   getWhyChooseUs,
 } from "@/lib/api";
 
 import { Hero } from "@/components/sections/Hero";
-import { HiringPartners } from "@/components/sections/HiringPartners";
-import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { CoursesShowcase } from "@/components/sections/CoursesShowcase";
+import { AboutIntro } from "@/components/sections/AboutIntro";
 import { LearningJourney } from "@/components/sections/LearningJourney";
-import { ProjectsShowcase } from "@/components/sections/ProjectsShowcase";
-import { PlacementStats } from "@/components/sections/PlacementStats";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { Trainers } from "@/components/sections/Trainers";
+import { CoursesShowcase } from "@/components/sections/CoursesShowcase";
+import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { ServiceAreas } from "@/components/sections/ServiceAreas";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CallToAction } from "@/components/sections/CallToAction";
 
 export default async function HomePage() {
-  const [
-    features,
-    courses,
-    journey,
-    projects,
-    stats,
-    partners,
-    testimonials,
-    trainers,
-    faqs,
-  ] = await Promise.all([
-    getWhyChooseUs(),
-    getFeaturedCourses(),
+  const [courses, journey, features, faqs] = await Promise.all([
+    getCourses(),
     getLearningJourney(),
-    getStudentProjects(),
-    getPlacementStats(),
-    getHiringPartners(),
-    getTestimonials(),
-    getTrainers(),
+    getWhyChooseUs(),
     getFaqs(),
   ]);
 
   return (
     <>
       <Hero />
-      <HiringPartners partners={partners.slice(0, 8)} />
-      <WhyChooseUs features={features} />
-      <CoursesShowcase courses={courses} />
+      <AboutIntro />
       <LearningJourney steps={journey} />
-      <ProjectsShowcase projects={projects.slice(0, 3)} tone="muted" />
-      <PlacementStats stats={stats} />
-      <Testimonials testimonials={testimonials} />
-      <Trainers trainers={trainers.slice(0, 3)} />
+      <CoursesShowcase courses={courses} showViewAll={false} />
+      <WhyChooseUs features={features} />
+      <ServiceAreas />
       <FaqSection faqs={faqs.slice(0, 6)} />
       <CallToAction />
     </>
