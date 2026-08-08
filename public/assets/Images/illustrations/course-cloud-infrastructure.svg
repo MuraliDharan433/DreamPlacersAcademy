@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="bgCloud" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0f5ff"/>
+      <stop offset="1" stop-color="#e8f1fe"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bgCloud)"/>
+  <circle cx="120" cy="500" r="200" fill="#38bdf8" opacity="0.10"/>
+  <circle cx="840" cy="120" r="180" fill="#1b4ed8" opacity="0.08"/>
+
+  <!-- cloud shape -->
+  <g>
+    <path d="M300 300
+             a70 70 0 0 1 130 -55
+             a90 90 0 0 1 170 20
+             a65 65 0 0 1 20 129
+             h-330
+             a75 75 0 0 1 10 -94 z"
+          fill="#ffffff" stroke="#93b8fa" stroke-width="4"/>
+  </g>
+
+  <!-- connection lines to nodes -->
+  <g stroke="#93b8fa" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round">
+    <line x1="400" y1="380" x2="260" y2="470"/>
+    <line x1="480" y1="394" x2="480" y2="480"/>
+    <line x1="560" y1="380" x2="700" y2="470"/>
+  </g>
+
+  <!-- server node -->
+  <g transform="translate(200 470)">
+    <rect x="0" y="0" width="120" height="90" rx="14" fill="#0a192f"/>
+    <rect x="16" y="16" width="88" height="14" rx="7" fill="#38bdf8"/>
+    <rect x="16" y="38" width="88" height="14" rx="7" fill="#1b4ed8"/>
+    <rect x="16" y="60" width="88" height="14" rx="7" fill="#93b8fa"/>
+  </g>
+
+  <!-- gear node -->
+  <g transform="translate(440 480)" fill="#1b4ed8">
+    <circle r="46"/>
+    <g fill="#ffffff">
+      <circle r="16"/>
+    </g>
+    <g stroke="#1b4ed8" stroke-width="0">
+    </g>
+    <g fill="#1b4ed8">
+      <rect x="-8" y="-62" width="16" height="24" rx="4"/>
+      <rect x="-8" y="38" width="16" height="24" rx="4"/>
+      <rect x="-62" y="-8" width="24" height="16" rx="4"/>
+      <rect x="38" y="-8" width="24" height="16" rx="4"/>
+    </g>
+    <circle r="46" fill="none" stroke="#c7dbfd" stroke-width="2"/>
+  </g>
+
+  <!-- container stack node -->
+  <g transform="translate(645 460)">
+    <rect x="0" y="30" width="110" height="26" rx="6" fill="#93b8fa"/>
+    <rect x="0" y="0" width="110" height="26" rx="6" fill="#38bdf8"/>
+    <rect x="0" y="60" width="110" height="26" rx="6" fill="#c7dbfd"/>
+  </g>
+
+  <rect x="600" y="140" width="180" height="44" rx="22" fill="#10b981"/>
+  <text x="690" y="168" fill="#ffffff" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16">CI/CD Pipeline</text>
+</svg>

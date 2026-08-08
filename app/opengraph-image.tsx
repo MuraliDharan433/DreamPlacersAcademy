@@ -82,8 +82,8 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", gap: 28, color: "#93b8fa", fontSize: 24 }}>
           <span>Full-Stack</span>
           <span>DevOps</span>
-          <span>Software Testing</span>
-          <span>Data Analytics</span>
+          <span>Testing</span>
+          <span>Data & AI/ML</span>
         </div>
       </div>
     ),

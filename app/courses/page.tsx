@@ -9,7 +9,7 @@ import { getCourses, getFaqs, getLearningJourney } from "@/lib/api";
 export const metadata = createMetadata({
   title: "IT Courses with Placement Support in Chennai",
   description:
-    "Job-oriented IT courses at Dream Placers Academy — Front-End, Back-End, Full-Stack Development, Software Testing, DevOps and Data Analytics, each with hands-on projects and placement support.",
+    "Job-oriented IT courses at Dream Placers Academy — Front-End (React/Angular/Next.js), Back-End, Full-Stack, UI/Mobile/API/Database Testing (Manual & Automation), DevOps/AWS, Data Analyst, AI & Machine Learning and UI/UX Design, each with hands-on projects and placement support.",
   path: "/courses",
 });
 
@@ -27,7 +27,7 @@ export default async function CoursesPage() {
       <PageHeader
         eyebrow="Find a Course"
         title="Courses built around the job you want"
-        description="Six job-oriented programmes, each taught by trainers with real industry experience and built around hands-on, real-time project work. Not sure which one fits? Message us and we will help you choose honestly."
+        description="Eleven job-oriented programmes, each taught by trainers with real industry experience and built around hands-on, real-time project work. Not sure which one fits? Message us and we will help you choose honestly."
       />
 
       <CoursesShowcase

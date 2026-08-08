@@ -8,6 +8,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,8 +41,10 @@ export const metadata: Metadata = {
     "IT courses with placement",
     "full stack developer course Chennai",
     "DevOps training Chennai",
-    "software testing course Chennai",
+    "manual testing course Chennai",
+    "automation testing course Chennai",
     "data analyst course Chennai",
+    "AI and machine learning course Chennai",
   ],
   authors: [{ name: siteConfig.name }],
   alternates: { canonical: "/" },
@@ -91,7 +94,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${sora.variable}`}>
-      <body className="antialiased">
+      {/*
+        suppressHydrationWarning: browser extensions (Grammarly, password
+        managers, etc.) inject attributes like data-gr-ext-installed into
+        <body> before React hydrates. That mismatch is real but harmless —
+        this only suppresses the warning for body's own attributes, not its
+        children, so a genuine hydration bug in the tree still surfaces.
+      */}
+      <body className="antialiased" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-sm focus:text-white"
@@ -104,6 +114,7 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <ScrollToTopButton />
         </SmoothScrollProvider>
 
         <script

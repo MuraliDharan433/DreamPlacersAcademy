@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { MapPlaceholder } from "@/components/sections/MapPlaceholder";
+import { MapEmbed } from "@/components/sections/MapEmbed";
 import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 import { getCourses } from "@/lib/api";
 import { mapsUrl, siteConfig } from "@/data/site";
@@ -156,7 +156,7 @@ export default async function ContactPage() {
               </Reveal>
 
               <Reveal delay={0.36}>
-                <MapPlaceholder />
+                <MapEmbed />
               </Reveal>
             </div>
 
