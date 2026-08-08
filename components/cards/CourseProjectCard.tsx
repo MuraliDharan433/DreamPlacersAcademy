@@ -21,7 +21,11 @@ export function CourseProjectCard({ project, index }: CourseProjectCardProps) {
           </span>
         </div>
 
-        <h3 className="mt-6 font-display text-lg font-semibold tracking-tight text-ink">
+        <Badge tone="success" className="mt-5 w-fit">
+          Real-Time Project
+        </Badge>
+
+        <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-ink">
           {project.title}
         </h3>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-600">

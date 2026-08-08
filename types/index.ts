@@ -20,6 +20,17 @@ export interface CourseProject {
   stack: string[];
 }
 
+/**
+ * A named specialisation within a course — e.g. React / Angular / Next.js
+ * inside Front-End Development. Students pick one to focus their project
+ * work on; the shared curriculum stays common across tracks.
+ */
+export interface CourseTrack {
+  name: string;
+  description: string;
+  topics: string[];
+}
+
 export interface Course extends Entity {
   slug: string;
   title: string;
@@ -35,6 +46,8 @@ export interface Course extends Entity {
   highlights: string[];
   outcomes: string[];
   curriculum: CourseModule[];
+  /** Optional specialisations offered within this course. */
+  tracks?: CourseTrack[];
   /** Who the course suits — the most common pre-enrolment question. */
   whoIsThisFor: string[];
   prerequisites: string[];
@@ -43,6 +56,33 @@ export interface Course extends Entity {
   projects: CourseProject[];
   featured: boolean;
   category: string;
+}
+
+/** A single student placement outcome shown on the Placements page. */
+export interface Placement extends Entity {
+  studentName: string;
+  company: string;
+  role: string;
+  /** Annual package, formatted for display, e.g. "₹4.2 LPA". */
+  package: string;
+  courseSlug: string;
+  courseTitle: string;
+  /** e.g. "2026" or "Jan 2026". */
+  batch: string;
+  photo?: string;
+}
+
+/** A customer review, shown on the Placements page. */
+export interface Review extends Entity {
+  name: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  text: string;
+  /** e.g. "Full-Stack Development, 2026 batch" — optional context line. */
+  context?: string;
+  /** Company the reviewer joined after training, if known and placed. */
+  company?: string;
+  /** ISO date the review was posted, if known. */
+  date?: string;
 }
 
 export interface Faq extends Entity {

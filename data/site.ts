@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
   shortName: "Dream Placers",
   tagline: "Learn. Build. Get Placed.",
   description:
-    "Dream Placers Academy is a trusted IT training institute in Chennai offering job-oriented courses in Full-Stack Development, DevOps, Software Testing and Data Analytics — with real, hands-on placement support.",
+    "Dream Placers Academy is a trusted IT training institute in Chennai offering job-oriented courses in Full-Stack Development, DevOps, Manual & Automation Testing, Data Analytics and AI & Machine Learning — with real, hands-on placement support.",
   url: "https://www.dreamplacersacademy.com",
   phone: "+919384888770",
   phoneDisplay: "93848 88770",
@@ -32,6 +32,10 @@ export const whatsappMessage =
 
 /** Google Maps listing from the old site's address link. */
 export const mapsUrl = "https://share.google/lvzzKzvQyRuc04fh4";
+
+/** Pinned Google Maps embed for the real Dream Placers Academy listing. */
+export const mapEmbedSrc =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d972.2046299473033!2d80.16975495630584!3d12.919382849474005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f101d32a0bd%3A0x49f04b561f3d1178!2sDREAM%20PLACERS%20ACADEMY!5e0!3m2!1sen!2sin!4v1786180311093!5m2!1sen!2sin";
 
 /**
  * Areas the institute serves. Used for `areaServed` in the LocalBusiness
@@ -70,6 +74,7 @@ export const primaryNav: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Courses", href: "/courses" },
+  { label: "Placements", href: "/placements" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
@@ -85,17 +90,28 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     ],
   },
   {
+    title: "Testing",
+    links: [
+      { label: "UI Testing", href: "/courses/ui-testing" },
+      { label: "Mobile Testing", href: "/courses/mobile-testing" },
+      { label: "API Testing", href: "/courses/api-testing" },
+      { label: "Database Testing", href: "/courses/database-testing" },
+    ],
+  },
+  {
     title: "Career Tracks",
     links: [
-      { label: "Software Test Engineer", href: "/courses/software-test-engineer" },
-      { label: "DevOps Engineer", href: "/courses/devops-engineer" },
+      { label: "DevOps / AWS Cloud", href: "/courses/devops-engineer" },
       { label: "Data Analyst", href: "/courses/data-analyst" },
+      { label: "AI & Machine Learning", href: "/courses/ai-and-ml" },
+      { label: "UI/UX Design", href: "/courses/ui-ux-design" },
     ],
   },
   {
     title: "Academy",
     links: [
       { label: "About Us", href: "/about" },
+      { label: "Placements", href: "/placements" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
     ],

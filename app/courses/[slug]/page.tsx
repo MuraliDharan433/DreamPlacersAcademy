@@ -13,10 +13,13 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { CourseImageOverlay } from "@/components/ui/CourseImageOverlay";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { CourseGlanceCard } from "@/components/sections/CourseGlanceCard";
+import { CourseTracks } from "@/components/sections/CourseTracks";
+import { TechStack } from "@/components/sections/TechStack";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { CourseCard } from "@/components/cards/CourseCard";
 import { CourseProjectCard } from "@/components/cards/CourseProjectCard";
@@ -68,6 +71,10 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
 
   if (!course) notFound();
 
+  const countWords: Record<number, string> = { 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five" };
+  const projectCountWord =
+    countWords[course.projects.length] ?? String(course.projects.length);
+
   return (
     <>
       <PageHeader
@@ -80,6 +87,18 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             {course.technologies.map((tech) => (
               <li key={tech}>
                 <Badge tone="brand">{tech}</Badge>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {course.highlights.slice(0, 4).map((highlight) => (
+              <li
+                key={highlight}
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
+              >
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
+                {highlight}
               </li>
             ))}
           </ul>
@@ -110,6 +129,11 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
                     priority
                     sizes="(min-width: 1024px) 60vw, 100vw"
                     className="object-cover"
+                  />
+                  <CourseImageOverlay
+                    title={course.title}
+                    tags={course.technologies.slice(0, 3)}
+                    size="hero"
                   />
                 </div>
               </Reveal>
@@ -185,6 +209,22 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
         </Container>
       </Section>
 
+      {/* ---------- Tools & Technologies ---------- */}
+      <Section>
+        <Container>
+          <TechStack technologies={course.technologies} />
+        </Container>
+      </Section>
+
+      {/* ---------- Tracks (when this course bundles specialisations) ---------- */}
+      {course.tracks && course.tracks.length > 0 ? (
+        <Section tone="muted">
+          <Container>
+            <CourseTracks tracks={course.tracks} />
+          </Container>
+        </Section>
+      ) : null}
+
       {/* ---------- Curriculum ---------- */}
       <Section>
         <Container>
@@ -256,7 +296,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
           <SectionHeading
             eyebrow="Real-Time Projects"
             title="What you will build"
-            description="Three projects you complete during the course, reviewed by your trainer. These become the portfolio you walk an interviewer through."
+            description={`${projectCountWord} real-time, industry-style ${course.projects.length === 1 ? "project" : "projects"} you complete during the course, each reviewed by your trainer. These become the portfolio you walk an interviewer through.`}
           />
 
           <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

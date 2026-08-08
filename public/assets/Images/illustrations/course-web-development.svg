@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="bgWeb" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0f5ff"/>
+      <stop offset="1" stop-color="#e8f1fe"/>
+    </linearGradient>
+    <linearGradient id="winTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b4ed8"/>
+      <stop offset="1" stop-color="#163fae"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bgWeb)"/>
+  <circle cx="120" cy="500" r="220" fill="#1b4ed8" opacity="0.06"/>
+  <circle cx="860" cy="90" r="180" fill="#38bdf8" opacity="0.10"/>
+
+  <!-- browser window -->
+  <g>
+    <rect x="180" y="120" width="600" height="380" rx="20" fill="#ffffff" stroke="#c7dbfd" stroke-width="2"/>
+    <rect x="180" y="120" width="600" height="56" rx="20" fill="url(#winTop)"/>
+    <rect x="180" y="156" width="600" height="20" fill="url(#winTop)"/>
+    <circle cx="212" cy="148" r="7" fill="#f0f5ff" opacity="0.9"/>
+    <circle cx="236" cy="148" r="7" fill="#f0f5ff" opacity="0.7"/>
+    <circle cx="260" cy="148" r="7" fill="#f0f5ff" opacity="0.5"/>
+    <rect x="330" y="138" width="380" height="20" rx="10" fill="#ffffff" opacity="0.18"/>
+
+    <!-- code lines -->
+    <rect x="216" y="212" width="220" height="14" rx="7" fill="#1b4ed8" opacity="0.85"/>
+    <rect x="216" y="240" width="160" height="14" rx="7" fill="#93b8fa"/>
+    <rect x="248" y="268" width="188" height="14" rx="7" fill="#c7dbfd"/>
+    <rect x="248" y="296" width="140" height="14" rx="7" fill="#c7dbfd"/>
+    <rect x="216" y="324" width="120" height="14" rx="7" fill="#93b8fa"/>
+    <rect x="216" y="352" width="200" height="14" rx="7" fill="#c7dbfd"/>
+    <rect x="216" y="380" width="90" height="14" rx="7" fill="#1b4ed8" opacity="0.85"/>
+
+    <!-- preview panel -->
+    <rect x="472" y="212" width="256" height="182" rx="14" fill="#f0f5ff" stroke="#c7dbfd" stroke-width="2"/>
+    <rect x="492" y="232" width="120" height="16" rx="8" fill="#1b4ed8"/>
+    <rect x="492" y="258" width="90" height="10" rx="5" fill="#93b8fa"/>
+    <rect x="492" y="276" width="150" height="10" rx="5" fill="#93b8fa"/>
+    <rect x="492" y="304" width="100" height="34" rx="10" fill="#38bdf8"/>
+    <rect x="606" y="304" width="102" height="34" rx="10" fill="#ffffff" stroke="#93b8fa" stroke-width="2"/>
+    <circle cx="612" cy="368" r="10" fill="#c7dbfd"/>
+    <circle cx="644" cy="368" r="10" fill="#93b8fa"/>
+    <circle cx="676" cy="368" r="10" fill="#1b4ed8"/>
+  </g>
+
+  <!-- floating tags -->
+  <g font-family="sans-serif" font-weight="700" font-size="20">
+    <rect x="150" y="80" width="128" height="44" rx="22" fill="#0a192f"/>
+    <text x="214" y="108" fill="#ffffff" text-anchor="middle">&lt;/&gt;</text>
+
+    <rect x="700" y="440" width="150" height="44" rx="22" fill="#10b981"/>
+    <text x="775" y="468" fill="#ffffff" text-anchor="middle" font-size="16">Responsive</text>
+  </g>
+</svg>

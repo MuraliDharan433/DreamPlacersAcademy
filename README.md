@@ -183,8 +183,9 @@ Two other seams are isolated the same way:
   and success state all stay.
 - `lib/validation.ts` is pure and framework-free, so the same validator can run
   against the API payload server-side.
-- `components/sections/MapPlaceholder.tsx` is a single-file swap for an embedded
-  Google Map, keeping a third-party script off the page until then.
+- `components/sections/MapEmbed.tsx` embeds Google Maps via the no-API-key
+  `output=embed` endpoint. Swap the `src` for the Maps Embed API
+  (`maps/embed/v1/place`) if a Maps API key is ever provisioned.
 
 Icons are stored by *name* (`IconName` → `lib/icons.ts`), not as components, so
 content records survive a JSON round-trip from MongoDB.

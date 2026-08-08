@@ -1,7 +1,17 @@
 import { courses } from "@/data/courses";
 import { faqs } from "@/data/faqs";
 import { learningJourney, pillars, whyChooseUs } from "@/data/features";
-import type { Course, Faq, Feature, JourneyStep, Pillar } from "@/types";
+import { placements } from "@/data/placements";
+import { reviews } from "@/data/reviews";
+import type {
+  Course,
+  Faq,
+  Feature,
+  JourneyStep,
+  Pillar,
+  Placement,
+  Review,
+} from "@/types";
 
 /**
  * Phase 1 data access layer.
@@ -69,4 +79,12 @@ export async function getLearningJourney(): Promise<JourneyStep[]> {
 
 export async function getPillars(): Promise<Pillar[]> {
   return resolve(pillars);
+}
+
+export async function getPlacements(): Promise<Placement[]> {
+  return resolve(placements);
+}
+
+export async function getReviews(): Promise<Review[]> {
+  return resolve(reviews);
 }

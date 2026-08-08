@@ -57,24 +57,15 @@ export function AboutIntro({ tone = "muted" }: AboutIntroProps) {
           </div>
 
           <Reveal delay={0.15}>
-            <div className="relative">
-              {/* Offset tint block, matching the old site's framed photo treatment. */}
-              <span
-                aria-hidden
-                className="absolute -bottom-5 -right-5 h-[88%] w-[88%] rounded-2xl bg-brand-100"
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[var(--shadow-lift)]">
+              <Image
+                src="/assets/Images/illustrations/student-with-laptop.png"
+                alt="Student learning IT skills with a laptop at Dream Placers Academy"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                loading="lazy"
+                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.05]"
               />
-              <div className="relative rounded-2xl border border-slate-100 bg-white p-3.5 shadow-[var(--shadow-lift)]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
-                  <Image
-                    src="/assets/Images/Persons Image.webp"
-                    alt="Students and trainers collaborating at Dream Placers Academy"
-                    fill
-                    sizes="(min-width: 1024px) 45vw, 100vw"
-                    loading="lazy"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.05]"
-                  />
-                </div>
-              </div>
             </div>
           </Reveal>
         </div>

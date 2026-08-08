@@ -8,7 +8,10 @@
       "Bash(perl -0pi -e 's/className=\"mt-8 max-w-xl text-lg/className=\"mt-6 max-w-xl text-lg/; s/className=\"mt-11 flex flex-col gap-3/className=\"mt-9 flex flex-col gap-3/; s/className=\"mt-14 flex flex-wrap items-center/className=\"mt-11 flex flex-wrap items-center/' components/sections/Hero.tsx)",
       "Bash(rm components/sections/HeroBackdrop.tsx)",
       "Bash(perl -pi -e 's/as\\\\?: \"h1\" \\\\| \"h2\" \\\\| \"h3\" \\\\| \"p\";/as?: \"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\";/' components/ui/TextReveal.tsx)",
-      "Bash(perl -pi -e 's/text-brand-400\" aria-hidden/text-cyan-accent\" aria-hidden/g' components/layout/Footer.tsx)"
+      "Bash(perl -pi -e 's/text-brand-400\" aria-hidden/text-cyan-accent\" aria-hidden/g' components/layout/Footer.tsx)",
+      "Bash(npm run *)",
+      "Bash(powershell -Command \"Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess\")",
+      "Bash(powershell -Command \"Stop-Process -Id 19944 -Force\")"
     ]
   }
 }
