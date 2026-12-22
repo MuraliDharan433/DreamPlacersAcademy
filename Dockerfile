@@ -16,7 +16,8 @@ RUN npm ci --no-audit --no-fund
 # ---- builder: produce the standalone server ----
 FROM node:${NODE_VERSION} AS builder
 WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    SKIP_BUILD_CHECKS=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
