@@ -9,43 +9,43 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-navy text-slate-300">
+    <footer className="relative on-dark brand-glow overflow-hidden bg-midnight border-t border-line text-mist">
       <div aria-hidden className="grid-lines absolute inset-0 opacity-40" />
 
       <Container className="relative pb-32 pt-20 md:pb-20">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_2.6fr]">
           <div className="max-w-sm">
-            <Logo tone="dark" />
-            <p className="mt-5 text-sm leading-relaxed text-slate-400">
+            <Logo />
+            <p className="mt-5 text-sm leading-relaxed text-soft">
               {siteConfig.description}
             </p>
 
             <ul className="mt-7 space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan-accent" aria-hidden />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                 <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-400 transition-colors hover:text-white"
+                  className="text-soft transition-colors hover:text-fg"
                 >
                   {formatAddress()}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-cyan-accent" aria-hidden />
+                <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                 <a
                   href={telHref(siteConfig.phone)}
-                  className="text-slate-300 transition-colors hover:text-white"
+                  className="text-mist transition-colors hover:text-fg"
                 >
                   {siteConfig.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-cyan-accent" aria-hidden />
+                <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="break-all text-slate-300 transition-colors hover:text-white"
+                  className="break-all text-mist transition-colors hover:text-fg"
                 >
                   {siteConfig.email}
                 </a>
@@ -59,7 +59,7 @@ export function Footer() {
           >
             {footerNav.map((group) => (
               <div key={group.title}>
-                <h2 className="text-sm font-semibold tracking-tight text-white">
+                <h2 className="text-sm font-semibold tracking-tight text-fg">
                   {group.title}
                 </h2>
                 <ul className="mt-5 space-y-3">
@@ -67,7 +67,7 @@ export function Footer() {
                     <li key={`${group.title}-${link.href}`}>
                       <Link
                         href={link.href}
-                        className="text-sm text-slate-400 transition-colors hover:text-white"
+                        className="text-sm text-soft transition-colors hover:text-fg"
                       >
                         {link.label}
                       </Link>
@@ -79,8 +79,8 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500">
+        <div className="mt-16 flex flex-col gap-5 border-t border-hair pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-soft">
             © {year} {siteConfig.name}. All rights reserved.
           </p>
           <ul className="flex flex-wrap items-center gap-5">
@@ -90,7 +90,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-slate-400 transition-colors hover:text-white"
+                  className="text-xs text-soft transition-colors hover:text-fg"
                 >
                   {social.label}
                 </a>

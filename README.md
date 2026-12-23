@@ -15,7 +15,7 @@ over from the existing site; the design system is this project's own.
 | Scroll motion   | GSAP + ScrollTrigger                     |
 | Smooth scroll   | Lenis                                    |
 | Icons           | Lucide React                             |
-| Fonts           | `next/font` — Sora (display), Inter (UI) |
+| Fonts           | `next/font` — Inter Tight, Inter, JetBrains Mono |
 
 ## Commands
 
@@ -59,25 +59,25 @@ styles/       globals.css — theme tokens and base layer
 public/assets/Images/   Site imagery (see below)
 ```
 
-## Replace the placeholder images
+## Brand: Midnight Gold
 
-`public/assets/Images` currently holds generated placeholder art at **exactly the
-filenames the old site used**. Copy your real `assets/Images` folder over it and
-every image resolves — no code changes:
+Tokens live in `styles/globals.css`.
 
-```
-public/assets/Images/Logo Image.png
-public/assets/Images/Cricle Logo Image.png
-public/assets/Images/Persons Image.webp
-public/assets/Images/Frontend Developer.webp
-public/assets/Images/Backend Developer.webp
-public/assets/Images/Fullstack Developer.webp
-public/assets/Images/Test Engineer.webp
-public/assets/Images/DevOps engineer.webp
-public/assets/Images/Data Anal.webp
-public/assets/Images/background/Hero Page Background.webp
-public/assets/Images/background/About Page Bg.webp
-```
+- **Dark** (`on-dark`: midnight, gold, a royal blue glow) is for the short, bold
+  parts: hero and page headers, course finder, callback section, footer.
+- **Light** (`on-light`, the default) is for everything people read. Gold text
+  is a deeper shade there, because the brand gold is unreadable on white.
+- Wrap a block in either class and the colours inside follow. Use the surface
+  tokens (`text-fg`, `text-mist`, `text-accent`, `bg-card`, `border-line`), not
+  fixed colours.
+- **Fonts**: the brand sheet names Helvetica Neue Black and Menlo, which only
+  Apple devices have. Inter Tight and JetBrains Mono stand in for them.
+- **Headlines**: pass `highlight` to set the key words in the gold gradient.
+- **Course art** is one 16:9 SVG per course slug, in
+  `public/assets/Images/courses`. A new course needs its own file there.
+- **Logo**: `Cricle Logo Image.png` (transparent) and `Logo Image.png` (on
+  midnight), in `public/assets/Images`. Never stretch or recolour it.
+- No prices, discounts, offers or Google rating anywhere on the site.
 
 ## SEO
 

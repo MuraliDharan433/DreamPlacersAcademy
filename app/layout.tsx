@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
 import { siteConfig } from "@/data/site";
@@ -19,12 +19,22 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-/** Display face for headings; Inter carries all body copy. */
-const sora = Sora({
+/**
+ * Headlines. The brand sheet names Helvetica Neue Black, which only Apple
+ * devices have; Inter Tight is the closest web font. Inter carries body copy.
+ */
+const interTight = Inter_Tight({
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700"],
-  variable: "--font-sora",
+  variable: "--font-inter-tight",
+});
+
+/** The bracket cursor. Stands in for Menlo, which is Mac-only. */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-jetbrains",
 });
 
 const title = "Best IT Training Institute in Chennai | Dream Placers Academy";
@@ -91,7 +101,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#06070d",
   width: "device-width",
   initialScale: 1,
 };
@@ -100,7 +110,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable}`}>
       {/*
         suppressHydrationWarning: browser extensions (Grammarly, password
         managers, etc.) inject attributes like data-gr-ext-installed into
@@ -108,14 +118,14 @@ export default function RootLayout({
         this only suppresses the warning for body's own attributes, not its
         children, so a genuine hydration bug in the tree still surfaces.
       */}
-      <body className="antialiased" suppressHydrationWarning>
+      <body className="on-light antialiased" suppressHydrationWarning>
         {/* Entrance animations start hidden; show everything if JS never runs. */}
         <noscript>
           <style>{`[style*="opacity:0"],.will-reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-sm focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-panel focus:px-5 focus:py-3 focus:text-sm focus:text-fg"
         >
           Skip to content
         </a>

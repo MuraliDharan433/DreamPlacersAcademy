@@ -54,7 +54,7 @@ export default async function ContactPage() {
     <>
       <PageHeader
         eyebrow="Reach Out"
-        title="Talk to us first"
+        title="Talk to us first" highlight="Talk to us"
         description="Call, message or walk in. We will go through the syllabus, batch timings and full fee with you, and tell you if a course is not the right fit."
       />
 
@@ -76,16 +76,16 @@ export default async function ContactPage() {
                             ? "noopener noreferrer"
                             : undefined
                         }
-                        className="flex items-center gap-4 rounded-3xl border border-slate-200 bg-white p-5 transition-colors duration-300 hover:border-brand-200 hover:bg-brand-50"
+                        className="flex items-center gap-4 rounded-3xl border border-line bg-card p-5 transition-colors duration-300 hover:border-gold-500/70 hover:bg-tint"
                       >
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600">
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tint text-accent">
                           <channel.icon className="h-5 w-5" aria-hidden />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm text-slate-500">
+                          <span className="block text-sm text-soft">
                             {channel.label}
                           </span>
-                          <span className="mt-0.5 block break-all font-semibold text-navy">
+                          <span className="mt-0.5 block break-all font-semibold text-fg">
                             {channel.value}
                           </span>
                         </span>
@@ -97,19 +97,19 @@ export default async function ContactPage() {
 
               <Reveal delay={0.24}>
                 <address className="not-italic">
-                  <h2 className="font-display text-lg font-semibold tracking-tight text-ink">
+                  <h2 className="font-display text-lg font-extrabold text-fg">
                     Visit our campus
                   </h2>
-                  <p className="mt-4 flex items-start gap-3 text-[0.95rem] leading-relaxed text-slate-600">
+                  <p className="mt-4 flex items-start gap-3 text-[0.95rem] leading-relaxed text-mist">
                     <MapPin
-                      className="mt-1 h-4 w-4 shrink-0 text-brand-600"
+                      className="mt-1 h-4 w-4 shrink-0 text-accent"
                       aria-hidden
                     />
                     <a
                       href={mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-brand-600"
+                      className="hover:text-accent"
                     >
                       {address.line1}
                       <br />
@@ -118,16 +118,16 @@ export default async function ContactPage() {
                       {address.city}, {address.state}
                     </a>
                   </p>
-                  <p className="mt-4 flex items-center gap-3 text-[0.95rem] text-slate-600">
-                    <Clock className="h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+                  <p className="mt-4 flex items-center gap-3 text-[0.95rem] text-mist">
+                    <Clock className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                     {siteConfig.hours}
                   </p>
                 </address>
               </Reveal>
 
               <Reveal delay={0.3}>
-                <div className="border-t border-slate-200 pt-8">
-                  <h2 className="text-sm font-semibold text-ink">Follow us</h2>
+                <div className="border-t border-line pt-8">
+                  <h2 className="text-sm font-semibold text-fg">Follow us</h2>
                   <ul className="mt-4 flex gap-3">
                     {activeSocials.map((social) => {
                       const Icon =
@@ -144,7 +144,7 @@ export default async function ContactPage() {
                                 : undefined
                             }
                             aria-label={`${siteConfig.name} on ${social.label}`}
-                            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-600 hover:bg-brand-100"
+                            className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-card text-fg transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500 hover:bg-tint"
                           >
                             <Icon className="h-5 w-5" aria-hidden />
                           </a>
@@ -190,7 +190,7 @@ function FormSkeleton() {
   return (
     <div
       aria-hidden
-      className="h-[42rem] animate-pulse rounded-3xl border border-slate-200 bg-slate-50"
+      className="h-[42rem] animate-pulse rounded-3xl border border-line bg-card"
     />
   );
 }

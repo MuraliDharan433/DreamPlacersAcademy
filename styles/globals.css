@@ -1,30 +1,43 @@
 @import "tailwindcss";
 
-/* Brand colours are Dream Placers Academy's own; the type scale, spacing,
-   shapes and motion below are this site's own design system. */
-@theme {
-  --color-brand-50: #f0f5ff;
-  --color-brand-100: #e8f1fe;
-  --color-brand-200: #c7dbfd;
-  --color-brand-300: #93b8fa;
-  --color-brand-400: #5a8ef4;
-  --color-brand-500: #3b6ee5;
-  --color-brand-600: #1b4ed8;
-  --color-brand-700: #163fae;
-  --color-brand-800: #123a63;
-  --color-brand-900: #0f2c58;
+/* Midnight Gold, softened for reading. The brand's black and gold carry the
+   short, bold parts (headers, course finder, callback, footer); everything
+   people read sits on a light tint of the brand's grey-blue.
 
-  --color-navy: #0a192f;
-  --color-ink: #0f172a;
-  --color-cyan-accent: #38bdf8;
-  --color-success: #10b981;
+   The first group is fixed. The second group changes with the surface: wrap a
+   block in `on-dark` or `on-light` and every colour inside follows. */
+@theme {
+  /* The brand black is #06070d. Lifted a shade here: pure black behind bright
+     text is tiring on a screen. */
+  --color-midnight: #0a0d18;
+  --color-panel: #0b1030;
+  --color-gold-300: #ffe58a;
+  --color-gold-500: #f5b800;
+  --color-gold-700: #c98a00;
+  --color-royal: #1b4ed8;
+
+  --color-page: #f6f7fb;
+  --color-page-muted: #eceff7;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-field: #ffffff;
+  --color-track: #dfe4f0;
+  --color-tint: #fdf1cb;
+  --color-line: #d9deeb;
+  --color-hair: #dfe4ee;
+  --color-fg: #10162a;
+  --color-mist: #414a61;
+  --color-soft: #5a637a;
+  --color-accent: #855a00;
+  --color-tick: #15803d;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui,
-    sans-serif;
+  --font-display: var(--font-inter-tight), "Helvetica Neue", var(--font-inter),
+    ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), Menlo, ui-monospace, monospace;
 
-  --shadow-soft: 0 1px 2px rgb(10 25 47 / 0.04), 0 8px 24px -8px rgb(10 25 47 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(10 25 47 / 0.04), 0 24px 48px -16px rgb(10 25 47 / 0.16);
+  --shadow-soft: 0 1px 2px rgb(16 22 42 / 0.04), 0 8px 24px -10px rgb(16 22 42 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(16 22 42 / 0.04), 0 24px 48px -18px rgb(16 22 42 / 0.22);
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -36,7 +49,7 @@
   }
 
   * {
-    border-color: var(--color-slate-200);
+    border-color: var(--color-hair);
   }
 
   html {
@@ -63,8 +76,8 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: var(--color-ink);
+    background-color: var(--color-page);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
@@ -72,12 +85,12 @@
   }
 
   ::selection {
-    background-color: var(--color-brand-600);
-    color: #ffffff;
+    background-color: var(--color-gold-500);
+    color: var(--color-midnight);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -87,7 +100,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
     text-wrap: balance;
   }
 
@@ -97,6 +110,48 @@
 }
 
 @layer components {
+  .on-light {
+    --color-surface: #ffffff;
+    --color-card: #ffffff;
+    --color-field: #ffffff;
+    --color-track: #dfe4f0;
+    --color-tint: #fdf1cb;
+    --color-line: #d9deeb;
+    --color-hair: #dfe4ee;
+    --color-fg: #10162a;
+    --color-mist: #414a61;
+    --color-soft: #5a637a;
+    --color-accent: #855a00;
+    --color-tick: #15803d;
+    --gradient-from: #b98200;
+    --gradient-via: #a06f00;
+    --gradient-to: #7d5500;
+    color: var(--color-fg);
+    color-scheme: light;
+  }
+
+  .on-dark {
+    --color-surface: #17181f;
+    --color-card: rgb(255 255 255 / 0.07);
+    --color-field: rgb(10 13 24 / 0.6);
+    --color-track: rgb(255 255 255 / 0.14);
+    --color-tint: rgb(245 184 0 / 0.12);
+    --color-line: rgb(245 184 0 / 0.28);
+    --color-hair: rgb(255 255 255 / 0.12);
+    --color-fg: #f3f5fc;
+    --color-mist: #cbd3ee;
+    --color-soft: #a3adcc;
+    --color-accent: #f5b800;
+    --color-tick: #7ee787;
+    --gradient-from: var(--color-gold-300);
+    --gradient-via: var(--color-gold-500);
+    --gradient-to: var(--color-gold-700);
+    --shadow-soft: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    --shadow-lift: 0 24px 56px -20px rgb(0 0 0 / 0.85);
+    color: var(--color-fg);
+    color-scheme: dark;
+  }
+
   .container-px {
     padding-inline: 1.25rem;
   }
@@ -107,37 +162,43 @@
     }
   }
 
-  .glass {
-    background-color: rgb(255 255 255 / 0.7);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid rgb(10 25 47 / 0.06);
-  }
-
-  .glass-dark {
-    background-color: rgb(255 255 255 / 0.05);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-    border: 1px solid rgb(255 255 255 / 0.1);
-  }
-
-  /* Fine dotted grid used behind dark sections. */
+  /* Faint gold dot grid behind heroes and feature sections. */
   .grid-lines {
     background-image: radial-gradient(
       circle at 1px 1px,
-      rgb(255 255 255 / 0.14) 1px,
+      rgb(245 184 0 / 0.22) 1px,
       transparent 0
     );
     background-size: 32px 32px;
   }
 
-  .grid-lines-light {
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      rgb(10 25 47 / 0.09) 1px,
-      transparent 0
+  /* Blue glow top right, gold glow bottom left. Gradients, not blurred boxes,
+     so cheap phones can paint them. */
+  .brand-glow {
+    background-image:
+      radial-gradient(
+        circle at 92% 4%,
+        rgb(27 78 216 / 0.6),
+        transparent min(38rem, 70%)
+      ),
+      radial-gradient(
+        circle at 2% 100%,
+        rgb(245 184 0 / 0.17),
+        transparent min(30rem, 60%)
+      );
+  }
+
+  /* Gold gradient for the key word of a headline. */
+  .text-gold-gradient {
+    background-image: linear-gradient(
+      180deg,
+      var(--gradient-from) 8%,
+      var(--gradient-via) 52%,
+      var(--gradient-to) 100%
     );
-    background-size: 32px 32px;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
   }
 }
 

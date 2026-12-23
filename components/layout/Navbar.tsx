@@ -25,9 +25,9 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "on-dark fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled
-            ? "border-b border-slate-200/70 bg-white/80 backdrop-blur-xl"
+            ? "border-b border-line bg-midnight/85 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
       >
@@ -58,15 +58,15 @@ export function Navbar() {
                     className={cn(
                       "relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300",
                       active
-                        ? "text-ink"
-                        : "text-slate-500 hover:text-ink",
+                        ? "text-fg"
+                        : "text-soft hover:text-fg",
                     )}
                   >
                     {link.label}
                     {active ? (
                       <span
                         aria-hidden
-                        className="absolute inset-x-4 -bottom-0.5 h-px bg-brand-600"
+                        className="absolute inset-x-4 -bottom-0.5 h-px bg-gold-500"
                       />
                     ) : null}
                   </Link>
@@ -89,7 +89,7 @@ export function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/60 text-ink transition-colors hover:bg-slate-50 lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-fg transition-colors hover:bg-card lg:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden />
             </button>

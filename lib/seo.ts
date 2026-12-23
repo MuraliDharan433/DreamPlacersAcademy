@@ -215,7 +215,6 @@ export function courseJsonLd(input: {
   /** ISO 8601 duration, e.g. "P3M" for three months. */
   duration?: string;
   mode?: string;
-  image?: string;
 }) {
   const courseMode =
     input.mode === "Online"
@@ -230,8 +229,7 @@ export function courseJsonLd(input: {
     name: input.name,
     description: input.description,
     url: `${siteConfig.url}${input.path}`,
-    // encodeURI: asset filenames contain spaces, which are invalid in a URL.
-    ...(input.image ? { image: encodeURI(`${siteConfig.url}${input.image}`) } : {}),
+    image: `${siteConfig.url}${ogImage.url}`,
     inLanguage: "en-IN",
     provider: {
       "@type": "EducationalOrganization",

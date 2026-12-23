@@ -3,83 +3,65 @@ import Link from "next/link";
 import { ArrowUpRight, Clock, Signal } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { MotionCard } from "@/components/ui/MotionCard";
-import { getCourseTheme } from "@/lib/courseTheme";
-import { cn } from "@/lib/utils";
+import { getCourseIcon, getCourseImage } from "@/lib/courseTheme";
 import type { Course } from "@/types";
 
 interface CourseCardProps {
   course: Course;
   index?: number;
-  /** Above-the-fold cards skip lazy loading to protect LCP. */
-  priority?: boolean;
 }
 
-export function CourseCard({ course, index = 0, priority = false }: CourseCardProps) {
-  const theme = getCourseTheme(course.category);
+export function CourseCard({ course, index = 0 }: CourseCardProps) {
+  const Icon = getCourseIcon(course.category);
 
   return (
     <MotionCard index={index}>
-      <article className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-brand-200 focus-within:ring-2 focus-within:ring-brand-600 focus-within:ring-offset-2">
-        <div className="relative aspect-[16/10] overflow-hidden bg-slate-50">
+      <article className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[1.75rem] border border-line bg-card transition-colors duration-500 group-hover:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500 focus-within:ring-offset-2 focus-within:ring-offset-midnight">
+        <div className="relative aspect-[16/9] overflow-hidden bg-panel">
           <Image
-            src={course.image}
+            src={getCourseImage(course.slug)}
             alt={`${course.title} course at Dream Placers Academy`}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            priority={priority}
-            loading={priority ? undefined : "lazy"}
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+            unoptimized
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
           />
-
-          <span
-            className={cn(
-              "absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-2xl shadow-[var(--shadow-soft)]",
-              theme.iconBadge,
-            )}
-          >
-            <theme.icon className="h-5 w-5" aria-hidden />
-          </span>
         </div>
 
         <div className="flex flex-1 flex-col p-6 md:p-7">
-          <div className="flex items-start justify-between gap-4">
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-tight",
-                theme.badge,
-              )}
-            >
+          <div className="flex items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-accent">
+              <Icon className="h-4 w-4" aria-hidden />
               {course.category}
             </span>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-all duration-500 group-hover:border-brand-600 group-hover:bg-brand-600 group-hover:text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-accent transition-all duration-500 group-hover:bg-gold-500 group-hover:text-midnight">
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </span>
           </div>
 
-          <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-ink">
+          <h3 className="mt-4 font-display text-2xl font-extrabold text-fg">
             {course.title}
           </h3>
-          <p className="mt-3 text-[0.925rem] leading-relaxed text-slate-600">
+          <p className="mt-3 text-[0.95rem] leading-relaxed text-mist">
             {course.tagline}
           </p>
 
-          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
-            <div className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" aria-hidden />
+          <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-hair pt-4 text-sm text-mist">
+            <div className="flex items-center gap-2">
+              <Clock className="h-4 w-4 text-accent" aria-hidden />
               <dt className="sr-only">Duration</dt>
-              <dd className="font-semibold text-ink">{course.duration}</dd>
+              <dd className="font-semibold text-fg">{course.duration}</dd>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Signal className="h-3.5 w-3.5" aria-hidden />
+            <div className="flex items-center gap-2">
+              <Signal className="h-4 w-4 text-accent" aria-hidden />
               <dt className="sr-only">Level</dt>
-              <dd className="font-semibold text-ink">{course.level}</dd>
+              <dd className="font-semibold text-fg">{course.level}</dd>
             </div>
           </dl>
 
           <ul className="mt-5 flex flex-wrap gap-2">
             {course.technologies.slice(0, 4).map((tech) => (
               <li key={tech}>
-                <Badge className={theme.tag}>{tech}</Badge>
+                <Badge>{tech}</Badge>
               </li>
             ))}
           </ul>
@@ -93,32 +75,21 @@ export function CourseCard({ course, index = 0, priority = false }: CourseCardPr
             */}
             <Link
               href={`/courses/${course.slug}`}
-              className="text-sm font-semibold text-ink underline-offset-4 after:absolute after:inset-0 after:z-0 after:content-[''] hover:underline focus-visible:outline-none"
+              className="text-sm font-bold text-fg underline-offset-4 after:absolute after:inset-0 after:z-0 after:content-[''] hover:underline focus-visible:outline-none"
             >
-              Learn more
-              <span className="sr-only"> about {course.title}</span>
+              See the syllabus
+              <span className="sr-only"> for {course.title}</span>
             </Link>
             {/* Sits above the stretched overlay so it stays independently clickable. */}
             <Link
               href={`/contact?course=${course.slug}`}
-              className={cn(
-                "relative z-10 text-sm font-semibold underline-offset-4 hover:underline",
-                theme.link,
-              )}
+              className="relative z-10 text-sm font-bold text-accent underline-offset-4 hover:underline"
             >
               Enquire
               <span className="sr-only"> about {course.title}</span>
             </Link>
           </div>
         </div>
-
-        <span
-          aria-hidden
-          className={cn(
-            "absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r",
-            theme.accent,
-          )}
-        />
       </article>
     </MotionCard>
   );

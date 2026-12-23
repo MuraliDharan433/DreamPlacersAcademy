@@ -38,7 +38,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Navigation menu"
-          className="fixed inset-0 z-[60] bg-white lg:hidden"
+          className="on-dark fixed inset-0 z-[60] bg-midnight lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -51,7 +51,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-ink"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-fg"
             >
               <X className="h-5 w-5" aria-hidden />
             </button>
@@ -72,12 +72,12 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                     delay: 0.06 + index * 0.04,
                     ease: premiumEase,
                   }}
-                  className="border-b border-slate-100"
+                  className="border-b border-hair"
                 >
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    className="block py-4 text-2xl font-medium tracking-tight text-ink"
+                    className="block py-4 font-display text-2xl font-extrabold text-fg"
                   >
                     {link.label}
                   </Link>

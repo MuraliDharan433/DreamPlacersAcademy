@@ -31,7 +31,7 @@ function Brackets() {
   const y = useSpring(0, glide);
   const scale = useSpring(1, glide);
   const opacity = useMotionValue(0);
-  const color = useMotionValue("var(--color-brand-600)");
+  const color = useMotionValue("var(--color-gold-500)");
 
   useEffect(() => {
     let pointerX = 0;
@@ -70,11 +70,10 @@ function Brackets() {
       }
       scale.set(next.scale);
 
-      const surface = element?.closest(".bg-white, .bg-slate-50, .bg-navy");
       color.set(
-        surface?.classList.contains("bg-navy")
-          ? "var(--color-cyan-accent)"
-          : "var(--color-brand-600)",
+        element?.closest(".on-light, .on-dark")?.classList.contains("on-dark")
+          ? "var(--color-gold-500)"
+          : "var(--color-gold-700)",
       );
       // Out of the way while someone is typing.
       opacity.set(element?.closest("input, textarea, select, iframe") ? 0 : 1);

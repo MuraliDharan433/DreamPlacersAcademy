@@ -50,7 +50,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Web Development",
-    image: "/assets/Images/illustrations/course-web-development.svg",
     technologies: ["HTML5", "CSS3", "JavaScript", "React", "Angular", "Next.js", "Git", "Bootstrap"],
     highlights: [
       "Choose a specialisation track: React, Angular or Next.js",
@@ -154,7 +153,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Web Development",
-    image: "/assets/Images/illustrations/course-web-development.svg",
     technologies: ["Node.js", "Express", "MongoDB", "MySQL", "REST APIs", "JWT"],
     highlights: [
       "Design and build APIs from the first week",
@@ -227,16 +225,15 @@ export const courses: Course[] = [
   {
     id: "crs-003",
     slug: "full-stack-development",
-    title: "Full-Stack Development",
+    title: "MERN Stack Developer",
     tagline:
-      "Learn front end and back end together, and finish able to build a complete web application on your own.",
+      "Learn full-stack web development with MongoDB, Express, React and Node.js, and finish able to build a complete application on your own.",
     description:
       "Our most complete programme. Front-end and back-end taught as one connected skill, finishing with a full application you have built, integrated and deployed yourself — the strongest portfolio piece we produce.",
     duration: "6 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Web Development",
-    image: "/assets/Images/illustrations/course-web-development.svg",
     technologies: ["React", "Node.js", "Express", "MongoDB", "MySQL", "Git"],
     highlights: [
       "Complete front-end and back-end coverage",
@@ -318,7 +315,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["Manual Testing", "Selenium", "Java", "TestNG", "Cross-Browser Testing", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -414,7 +410,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["Manual Testing", "Appium", "Java", "Android Testing", "iOS Testing", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -510,7 +505,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["Postman", "REST Assured", "Java", "JSON", "API Testing", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -606,7 +600,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["SQL", "Manual Testing", "JDBC", "Java", "MySQL", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -702,7 +695,6 @@ export const courses: Course[] = [
     level: "Intermediate",
     mode: "Hybrid",
     category: "Cloud & Infrastructure",
-    image: "/assets/Images/illustrations/course-cloud-infrastructure.svg",
     technologies: ["Linux", "Git", "Docker", "Jenkins", "Kubernetes", "AWS"],
     highlights: [
       "Choose a specialisation track: DevOps or AWS Cloud",
@@ -799,7 +791,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Data & Analytics",
-    image: "/assets/Images/illustrations/course-data-analytics.svg",
     technologies: ["Excel", "SQL", "Python", "Power BI", "Tableau", "Statistics"],
     highlights: [
       "Real datasets, not tidy sample files",
@@ -881,7 +872,6 @@ export const courses: Course[] = [
     level: "Intermediate",
     mode: "Hybrid",
     category: "Data & Analytics",
-    image: "/assets/Images/illustrations/course-data-analytics.svg",
     technologies: ["Python", "NumPy", "pandas", "Scikit-learn", "TensorFlow", "SQL"],
     highlights: [
       "Real datasets, not tidy textbook examples",
@@ -963,7 +953,6 @@ export const courses: Course[] = [
     level: "Beginner",
     mode: "Hybrid",
     category: "Design",
-    image: "/assets/Images/illustrations/course-design.svg",
     technologies: ["Figma", "Wireframing", "Prototyping", "User Research", "Design Systems", "Adobe XD"],
     highlights: [
       "Full process: research → wireframes → high-fidelity UI → prototype",

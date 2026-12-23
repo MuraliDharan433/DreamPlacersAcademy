@@ -54,19 +54,19 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <article className="max-w-[42rem]">
             {guide.sections.map((section) => (
               <section key={section.heading} className="mt-12 first:mt-0">
-                <h2 className="font-display text-2xl font-semibold text-ink md:text-3xl">
+                <h2 className="font-display text-2xl font-extrabold text-fg md:text-3xl">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="mt-4 text-base leading-[1.75] text-slate-600 md:text-lg md:leading-[1.75]"
+                    className="mt-4 text-base leading-[1.75] text-mist md:text-lg md:leading-[1.75]"
                   >
                     {paragraph}
                   </p>
                 ))}
                 {section.list ? (
-                  <ul className="mt-5 list-disc space-y-2.5 pl-6 text-base leading-relaxed text-slate-600 marker:text-brand-600 md:text-lg">
+                  <ul className="mt-5 list-disc space-y-2.5 pl-6 text-base leading-relaxed text-mist marker:text-accent md:text-lg">
                     {section.list.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -76,14 +76,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
             ))}
           </article>
 
-          <nav aria-label="More guides" className="mt-16 max-w-[42rem] border-t border-slate-200 pt-8">
-            <h2 className="font-display text-lg font-semibold text-ink">Read next</h2>
+          <nav aria-label="More guides" className="mt-16 max-w-[42rem] border-t border-line pt-8">
+            <h2 className="font-display text-lg font-extrabold text-fg">Read next</h2>
             <ul className="mt-3">
               {others.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={`/guides/${item.slug}`}
-                    className="inline-flex min-h-11 items-center font-semibold text-brand-600 underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline"
                   >
                     {item.title}
                   </Link>
@@ -96,7 +96,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       <Section tone="muted" size="compact">
         <Container>
-          <h2 className="font-display text-3xl font-semibold text-ink">
+          <h2 className="font-display text-3xl font-extrabold text-fg">
             Courses mentioned in this guide
           </h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

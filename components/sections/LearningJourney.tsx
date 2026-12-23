@@ -57,25 +57,23 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
   );
 
   return (
-    <Section tone="dark" id="journey" size="spacious">
-      <div aria-hidden className="grid-lines absolute inset-0 opacity-30" />
+    <Section tone="muted" id="journey">
 
       <Container className="relative">
         <SectionHeading
-          tone="dark"
           eyebrow="How It Works"
-          title="From first class to first job"
+          title="From first class to first job" highlight="first job"
           description="Three stages. Each one ends with something you can show before the next begins."
         />
 
         <div ref={scope} className="relative mt-20 pl-10 md:pl-0">
           <div
             aria-hidden
-            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/12 md:left-1/2 md:-translate-x-1/2"
+            className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-hair md:left-1/2 md:-translate-x-1/2"
           >
             <span
               data-line
-              className="absolute inset-0 block w-px origin-top bg-gradient-to-b from-cyan-accent to-brand-600"
+              className="absolute inset-0 block w-px origin-top bg-gradient-to-b from-gold-300 to-gold-700"
             />
           </div>
 
@@ -88,9 +86,9 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
               >
                 <span
                   aria-hidden
-                  className="absolute -left-10 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-white/20 bg-navy md:left-1/2 md:-translate-x-1/2"
+                  className="absolute -left-10 top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-hair bg-surface md:left-1/2 md:-translate-x-1/2"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-accent" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
                 </span>
 
                 <div
@@ -100,13 +98,13 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
                       : "md:col-start-2 md:pl-4"
                   }
                 >
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300">
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
                     {step.duration}
                   </p>
-                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white md:text-3xl">
+                  <h3 className="mt-3 font-display text-2xl font-extrabold text-fg md:text-3xl">
                     {step.title}
                   </h3>
-                  <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-slate-400 md:inline-block">
+                  <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-soft md:inline-block">
                     {step.description}
                   </p>
                 </div>

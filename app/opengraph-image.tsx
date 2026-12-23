@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site";
 
@@ -11,7 +13,12 @@ export const contentType = "image/png";
  * branded card instead of a bare logo crop. Uses system fonts only — no font
  * fetch, so the build stays offline-safe.
  */
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logo = await readFile(
+    join(process.cwd(), "public/assets/Images/Cricle Logo Image.png"),
+    "base64",
+  );
+
   return new ImageResponse(
     (
       <div
@@ -21,40 +28,35 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #0a192f 0%, #123a63 100%)",
+          backgroundColor: "#06070d",
+          backgroundImage:
+            "radial-gradient(circle at 100% 0%, rgba(27,78,216,0.65), rgba(6,7,13,0) 55%), radial-gradient(circle at 0% 100%, rgba(245,184,0,0.25), rgba(6,7,13,0) 45%)",
           padding: 72,
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 999,
-              background: "#1b4ed8",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#fff",
-              fontSize: 28,
-              fontWeight: 700,
-            }}
-          >
-            DP
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img only */}
+          <img
+            src={`data:image/png;base64,${logo}`}
+            width={112}
+            height={112}
+            alt=""
+          />
           {/* Satori needs an explicit display on any node with >1 child. */}
           <div
             style={{
               display: "flex",
-              gap: 8,
-              color: "#fff",
+              flexDirection: "column",
+              color: "#f5b800",
               fontSize: 30,
-              fontWeight: 600,
+              fontWeight: 700,
+              letterSpacing: 1,
+              lineHeight: 1.2,
             }}
           >
-            <span>Dream Placers</span>
-            <span style={{ color: "#38bdf8" }}>Academy</span>
+            <span>DREAM PLACERS</span>
+            <span>ACADEMY</span>
           </div>
         </div>
 
@@ -72,15 +74,15 @@ export default function OpenGraphImage() {
             }}
           >
             <span>Learn. Build.</span>
-            <span style={{ color: "#38bdf8" }}>Get Placed.</span>
+            <span style={{ color: "#f5b800" }}>Get Placed.</span>
           </div>
-          <div style={{ color: "#cbd5e1", fontSize: 30, lineHeight: 1.4 }}>
+          <div style={{ color: "#cbd3ee", fontSize: 30, lineHeight: 1.4 }}>
             IT Training &amp; Placement Institute in Chennai, Tamil Nadu
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 28, color: "#93b8fa", fontSize: 24 }}>
-          <span>Full-Stack</span>
+        <div style={{ display: "flex", gap: 28, color: "#ffe58a", fontSize: 24 }}>
+          <span>MERN Stack</span>
           <span>DevOps</span>
           <span>Testing</span>
           <span>Data & AI/ML</span>

@@ -12,7 +12,7 @@ export function GuidesPreview({ guides }: GuidesPreviewProps) {
   return (
     <Section tone="muted" size="compact" id="guides">
       <Container>
-        <SectionHeading eyebrow="Guides" title="Still deciding? Read these first" />
+        <SectionHeading eyebrow="Guides" title="Still deciding? Read these first" highlight="Read these first" />
         <div className="mt-10">
           <GuideList guides={guides} />
         </div>

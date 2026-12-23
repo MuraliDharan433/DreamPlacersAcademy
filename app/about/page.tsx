@@ -35,7 +35,7 @@ export default async function AboutPage() {
     <>
       <PageHeader
         eyebrow="About Dream Placers Academy"
-        title="An IT institute that shows its working"
+        title="An IT institute that shows its working" highlight="shows its working"
         description="We train students, graduates and career changers in Chennai for their first job in IT. You can read every syllabus, visit the campus and hear the full fee before you decide."
       >
         <Button href={whatsappEnquiryHref} size="lg">

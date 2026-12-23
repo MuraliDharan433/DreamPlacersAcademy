@@ -11,22 +11,22 @@ export function MobileActionBar() {
   return (
     <nav
       aria-label="Quick contact"
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(10_25_47/0.2)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.8)] md:hidden"
     >
-      <a href={telHref(siteConfig.phone)} className={`${itemClass} text-ink`}>
-        <Phone className="h-4 w-4 text-brand-600" aria-hidden />
+      <a href={telHref(siteConfig.phone)} className={`${itemClass} text-fg`}>
+        <Phone className="h-4 w-4 text-accent" aria-hidden />
         Call
       </a>
       <a
         href={whatsappEnquiryHref}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${itemClass} border-x border-slate-200 text-ink`}
+        className={`${itemClass} border-x border-line text-fg`}
       >
-        <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden />
+        <MessageCircle className="h-4 w-4 text-accent" aria-hidden />
         WhatsApp
       </a>
-      <Link href="/contact" className={`${itemClass} bg-brand-600 text-white`}>
+      <Link href="/contact" className={`${itemClass} bg-gold-500 text-midnight`}>
         <Send className="h-4 w-4" aria-hidden />
         Enquire
       </Link>

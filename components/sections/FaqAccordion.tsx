@@ -15,7 +15,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
 
   return (
-    <ul className="divide-y divide-slate-200 border-y border-slate-200">
+    <ul className="divide-y divide-hair border-y border-line">
       {faqs.map((faq) => {
         const open = openId === faq.id;
         const panelId = `faq-panel-${faq.id}`;
@@ -35,7 +35,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
                 <span
                   className={cn(
                     "text-lg font-medium tracking-tight transition-colors duration-300 md:text-xl",
-                    open ? "text-brand-700" : "text-ink",
+                    open ? "text-accent" : "text-fg",
                   )}
                 >
                   {faq.question}
@@ -45,8 +45,8 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
                   className={cn(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                     open
-                      ? "rotate-45 border-brand-600 bg-brand-600 text-white"
-                      : "border-slate-200 text-slate-500",
+                      ? "rotate-45 border-gold-500 bg-gold-500 text-midnight"
+                      : "border-line text-soft",
                   )}
                 >
                   <Plus className="h-4 w-4" />
@@ -66,7 +66,7 @@ export function FaqAccordion({ faqs }: FaqAccordionProps) {
                   transition={{ duration: 0.4, ease: premiumEase }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-3xl pb-7 pr-12 text-[0.95rem] leading-relaxed text-slate-600">
+                  <p className="max-w-3xl pb-7 pr-12 text-[0.95rem] leading-relaxed text-mist">
                     {faq.answer}
                   </p>
                 </motion.div>

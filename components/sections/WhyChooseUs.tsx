@@ -14,7 +14,7 @@ export function WhyChooseUs({ features }: WhyChooseUsProps) {
       <Container>
         <SectionHeading
           eyebrow="Why Students Join"
-          title="What you get when you study here"
+          title="What you get when you study here" highlight="you get"
           description="The practical things that decide whether you finish a course and get something out of it."
         />
 

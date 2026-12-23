@@ -41,7 +41,6 @@ export interface Course extends Entity {
   duration: string;
   level: CourseLevel;
   mode: CourseMode;
-  image: string;
   technologies: string[];
   highlights: string[];
   outcomes: string[];

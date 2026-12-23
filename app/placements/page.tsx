@@ -40,7 +40,7 @@ export default async function PlacementsPage() {
     <>
       <PageHeader
         eyebrow="Placements"
-        title="We prepare you. You earn the job."
+        title="We prepare you. You earn the job." highlight="You earn the job."
         description={`${stats.studentsPlaced} of our students have been placed so far. We cannot promise you will be next, because employers decide that. Here is exactly what we do to help.`}
       >
         <Button href="#enquire" size="lg">
@@ -77,7 +77,7 @@ export default async function PlacementsPage() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow="Student Reviews"
-              title="Read what students wrote on Google"
+              title="Read what students wrote on Google" highlight="on Google"
               description="Students post these reviews themselves and we cannot edit them, so they are the best place to check us."
             />
             <Reveal delay={0.15} className="shrink-0">

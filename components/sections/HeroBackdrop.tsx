@@ -3,7 +3,7 @@
 import { gsap, useGsapContext } from "@/hooks/useGsap";
 
 /**
- * Hero background: a dotted grid with two very soft brand-tinted auras that
+ * Hero background: a dotted grid with the brand glows, blue top right and gold bottom left, that
  * drift slowly and parallax on scroll. Pure CSS shapes — no images, no canvas,
  * and only `transform`/`opacity` animate, so it stays off the main thread.
  */
@@ -36,18 +36,18 @@ export function HeroBackdrop() {
 
   return (
     <div ref={scope} aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="grid-lines-light absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="grid-lines absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
 
       <div
         data-aura
-        className="absolute -left-24 top-[-10%] h-[38rem] w-[38rem] rounded-full bg-brand-600/12 blur-[120px]"
+        className="absolute -left-52 bottom-[-20%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(closest-side,rgb(245_184_0/0.16),transparent)]"
       />
       <div
         data-aura
-        className="absolute -right-32 top-[15%] h-[34rem] w-[34rem] rounded-full bg-brand-300/20 blur-[130px]"
+        className="absolute -right-40 top-[-18%] h-[46rem] w-[46rem] rounded-full bg-[radial-gradient(closest-side,rgb(27_78_216/0.65),transparent)]"
       />
 
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-midnight" />
     </div>
   );
 }

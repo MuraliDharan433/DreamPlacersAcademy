@@ -22,29 +22,29 @@ export function EnrolmentChecks({ checks }: EnrolmentChecksProps) {
           <div className="lg:sticky lg:top-[calc(var(--nav-height)+3rem)] lg:self-start">
             <SectionHeading
               eyebrow="Before You Pay Anyone"
-              title="Five questions to ask any institute"
+              title="Five questions to ask any institute" highlight="Five questions"
               description="Choosing the wrong institute costs you money and months. Put these to every place you visit, including us. Here are our answers."
             />
           </div>
 
-          <ul className="border-t border-slate-200">
+          <ul className="border-t border-line">
             {checks.map((check) => {
               const external = check.link.href.startsWith("http");
 
               return (
-                <li key={check.id} className="border-b border-slate-200 py-8">
+                <li key={check.id} className="border-b border-line py-8">
                   <Reveal>
-                    <h3 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                    <h3 className="font-display text-xl font-extrabold text-fg md:text-2xl">
                       {check.question}
                     </h3>
-                    <p className="mt-3 max-w-xl text-[0.975rem] leading-relaxed text-slate-600">
+                    <p className="mt-3 max-w-xl text-[0.975rem] leading-relaxed text-mist">
                       {check.answer}
                     </p>
                     <Link
                       href={check.link.href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
-                      className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-600 underline-offset-4 hover:underline"
+                      className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline"
                     >
                       {check.link.label}
                       <ArrowUpRight

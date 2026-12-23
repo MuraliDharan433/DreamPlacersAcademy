@@ -13,7 +13,7 @@ export const siteConfig: SiteConfig = {
   whatsapp: "919384888770",
   email: "dreamplacersacademy@gmail.com",
   address: {
-    line1: "Crown SM Plaza",
+    line1: "2nd Floor, Crown SM Plaza",
     line2: "Velachery Tambaram Main Road, Santhospuram",
     city: "Chennai",
     state: "Tamil Nadu",
@@ -95,7 +95,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Front-End Development", href: "/courses/front-end-development" },
       { label: "Back-End Development", href: "/courses/back-end-development" },
-      { label: "Full-Stack Development", href: "/courses/full-stack-development" },
+      { label: "MERN Stack Developer", href: "/courses/full-stack-development" },
       { label: "All Courses", href: "/courses" },
     ],
   },

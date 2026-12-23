@@ -14,9 +14,9 @@ export function ToolStrip({ courses }: ToolStripProps) {
   const tools = [...new Set(courses.flatMap((course) => course.technologies))];
 
   return (
-    <section aria-label="Tools you will work with" className="bg-white pb-16 md:pb-24">
+    <section aria-label="Tools you will work with" className="pb-16 md:pb-24">
       <Container>
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-soft">
           Tools you will work with, across our {courses.length} courses
         </p>
       </Container>
@@ -32,7 +32,7 @@ export function ToolStrip({ courses }: ToolStripProps) {
               {tools.map((tool) => (
                 <li
                   key={tool}
-                  className="whitespace-nowrap font-display text-xl font-semibold tracking-tight text-slate-400 transition-colors duration-300 hover:text-brand-600 md:text-2xl"
+                  className="whitespace-nowrap font-display text-xl font-extrabold text-soft transition-colors duration-300 hover:text-accent md:text-2xl"
                 >
                   {tool}
                 </li>

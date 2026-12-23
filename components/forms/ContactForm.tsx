@@ -111,7 +111,7 @@ export function ContactForm({
     errors[key] ? `${key}-error` : undefined;
 
   return (
-    <div className="relative rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-lift)] md:p-9">
+    <div className="relative on-light rounded-[1.75rem] border border-line bg-surface p-7 shadow-[var(--shadow-lift)] md:p-9">
       <AnimatePresence>
         {status === "success" ? (
           <motion.div
@@ -119,14 +119,14 @@ export function ContactForm({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: premiumEase }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-3xl bg-white/97 p-8 text-center backdrop-blur-sm"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-3xl bg-surface p-8 text-center backdrop-blur-sm"
             role="status"
           >
-            <CheckCircle2 className="h-12 w-12 text-emerald-500" aria-hidden />
-            <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+            <CheckCircle2 className="h-12 w-12 text-tick" aria-hidden />
+            <h3 className="font-display text-2xl font-extrabold text-fg">
               Thank you — we&apos;ve got your details
             </h3>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+            <p className="max-w-sm text-sm leading-relaxed text-mist">
               Our team will call you shortly to discuss the course, batch
               timings and fees. For a faster reply, message us on WhatsApp.
             </p>
@@ -137,10 +137,10 @@ export function ContactForm({
         ) : null}
       </AnimatePresence>
 
-      <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
+      <h2 className="font-display text-xl font-extrabold text-fg">
         {compact ? "Request a call back" : "Share your details"}
       </h2>
-      <p className="mt-2 text-sm text-slate-600">
+      <p className="mt-2 text-sm text-mist">
         {compact
           ? "Three details, and we will ring you."
           : "Tell us how to reach you and which course interests you."}
@@ -241,7 +241,7 @@ export function ContactForm({
         {status === "error" ? (
           <p
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl bg-red-50 p-4 text-sm text-red-700"
+            className="flex items-start gap-2.5 rounded-xl bg-red-500/15 p-4 text-sm text-red-200"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <span>
@@ -278,9 +278,9 @@ export function ContactForm({
           )}
         </Button>
 
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="text-xs leading-relaxed text-soft">
           By submitting this form you agree to our{" "}
-          <a href="/privacy" className="text-brand-600 underline-offset-4 hover:underline">
+          <a href="/privacy" className="text-accent underline-offset-4 hover:underline">
             Privacy Policy
           </a>
           . We never share your details with third parties.

@@ -15,7 +15,7 @@ export function PlacementSupport({ steps }: PlacementSupportProps) {
       <Container>
         <SectionHeading
           eyebrow="Placement Support"
-          title="What we do to get you interview-ready"
+          title="What we do to get you interview-ready" highlight="interview-ready"
           description="Every course includes all four steps, at no extra charge."
         />
 
@@ -23,17 +23,17 @@ export function PlacementSupport({ steps }: PlacementSupportProps) {
           {steps.map((step, index) => (
             <li key={step.id}>
               <MotionCard index={index}>
-                <article className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)]">
+                <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)]">
                   <span
                     aria-hidden
-                    className="font-display text-4xl font-semibold text-brand-200 transition-colors duration-500 group-hover:text-brand-600"
+                    className="font-display text-4xl font-extrabold text-accent transition-colors duration-500 group-hover:text-accent"
                   >
                     {index + 1}
                   </span>
-                  <h3 className="mt-5 font-display text-lg font-semibold text-ink">
+                  <h3 className="mt-5 font-display text-lg font-extrabold text-fg">
                     {step.title}
                   </h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-600">
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-mist">
                     {step.description}
                   </p>
                 </article>

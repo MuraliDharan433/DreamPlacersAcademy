@@ -27,9 +27,9 @@ export function AboutIntro({ tone = "muted" }: AboutIntroProps) {
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Who We Are" title="We teach the job, not only the subject" />
+            <SectionHeading eyebrow="Who We Are" title="We teach the job, not only the subject" highlight="the job" />
 
-            <div className="mt-7 flex flex-col gap-5 text-[0.975rem] leading-relaxed text-slate-600 md:text-base">
+            <div className="mt-7 flex flex-col gap-5 text-[0.975rem] leading-relaxed text-mist md:text-base">
               <Reveal>
                 <p>
                   A degree tells an employer what you studied. An interview asks
@@ -56,22 +56,22 @@ export function AboutIntro({ tone = "muted" }: AboutIntroProps) {
           </div>
 
           <Reveal delay={0.15}>
-            <div className="rounded-3xl bg-navy p-7 text-white shadow-[var(--shadow-lift)] md:p-9">
-              <h3 className="font-display text-xl font-semibold">
+            <div className="on-dark rounded-[1.75rem] border-2 border-gold-500/50 bg-panel p-7 text-fg shadow-[var(--shadow-lift)] md:p-9">
+              <h3 className="font-display text-xl font-extrabold">
                 {siteConfig.name}, the facts
               </h3>
-              <dl className="mt-5 divide-y divide-white/10">
+              <dl className="mt-5 divide-y divide-hair">
                 {facts.map((fact) => (
                   <div key={fact.label} className="flex items-start gap-4 py-4">
-                    <fact.icon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-accent" aria-hidden />
+                    <fact.icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
                     <div>
-                      <dt className="text-sm text-slate-400">{fact.label}</dt>
+                      <dt className="text-sm text-soft">{fact.label}</dt>
                       <dd className="mt-0.5 text-[0.95rem] leading-relaxed">{fact.value}</dd>
                     </div>
                   </div>
                 ))}
               </dl>
-              <Button href={mapsUrl} variant="inverse" className="mt-4 w-full">
+              <Button href={mapsUrl} variant="secondary" className="mt-4 w-full">
                 <Navigation className="h-4 w-4" aria-hidden />
                 See us on Google Maps
               </Button>

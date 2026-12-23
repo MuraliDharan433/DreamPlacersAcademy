@@ -17,7 +17,7 @@ export function WhatsAppButton() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 1.2, duration: 0.5, ease: premiumEase }}
       whileHover={{ y: -3 }}
-      className="fixed bottom-6 right-5 z-40 hidden items-center gap-2 rounded-full bg-emerald-500 px-4 py-3.5 text-sm font-medium text-white shadow-[0_12px_32px_-8px_rgb(16_185_129/0.7)] transition-colors hover:bg-emerald-600 md:bottom-8 md:right-8 md:flex"
+      className="fixed bottom-6 right-5 z-40 hidden items-center gap-2 rounded-full bg-gold-500 px-4 py-3.5 text-sm font-bold text-midnight shadow-[0_12px_32px_-8px_rgb(245_184_0/0.6)] transition-colors hover:bg-gold-300 md:bottom-8 md:right-8 md:flex"
     >
       <MessageCircle className="h-5 w-5" aria-hidden />
       <span className="hidden sm:inline">WhatsApp</span>

@@ -20,7 +20,7 @@ export default async function GuidesPage() {
     <>
       <PageHeader
         eyebrow="Guides"
-        title="Read this before you choose a course"
+        title="Read this before you choose a course" highlight="before you choose"
         description="Short, plain advice for students and career changers. It is useful even if you decide to study somewhere else."
       />
 

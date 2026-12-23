@@ -16,7 +16,7 @@ export function TechStack({ technologies }: TechStackProps) {
     <div>
       <SectionHeading
         eyebrow="Tools & Technologies"
-        title="What you'll actually work with"
+        title="What you'll actually work with" highlight="actually work with"
         description="The same tools working professionals use day to day on the job — not simplified classroom versions."
       />
 
@@ -24,11 +24,11 @@ export function TechStack({ technologies }: TechStackProps) {
         {technologies.map((tech, index) => (
           <li key={tech}>
             <Reveal delay={Math.min(index * 0.05, 0.3)}>
-              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-[var(--shadow-soft)] transition-colors duration-300 hover:border-brand-200">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <div className="flex items-center gap-3 rounded-2xl border border-line bg-card px-5 py-4 shadow-[var(--shadow-soft)] transition-colors duration-300 hover:border-gold-500/70">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">
                   <Code2 className="h-4 w-4" aria-hidden />
                 </span>
-                <span className="truncate text-sm font-semibold text-ink">
+                <span className="truncate text-sm font-semibold text-fg">
                   {tech}
                 </span>
               </div>

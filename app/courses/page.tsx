@@ -27,7 +27,7 @@ export default async function CoursesPage() {
     <>
       <PageHeader
         eyebrow="Find a Course"
-        title="Courses built around the job you want"
+        title="Courses built around the job you want" highlight="the job you want"
         description="Eleven courses, from two months to six. Each page shows the syllabus, the projects you will build and the jobs you can apply for afterwards."
       />
 

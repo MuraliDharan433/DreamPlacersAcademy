@@ -13,7 +13,6 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { CourseImageOverlay } from "@/components/ui/CourseImageOverlay";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -31,6 +30,7 @@ import {
 } from "@/lib/seo";
 import { getCourseBySlug, getCourseSlugs, getRelatedCourses } from "@/lib/api";
 import { courseIncludes } from "@/data/courses";
+import { getCourseImage } from "@/lib/courseTheme";
 import { courseWhatsappHref } from "@/lib/utils";
 
 interface CoursePageProps {
@@ -80,6 +80,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
       <PageHeader
         eyebrow={course.category}
         title={`${course.title} Course in Chennai`}
+        highlight={course.title}
         description={course.tagline}
       >
         <div className="flex flex-col gap-8">
@@ -95,9 +96,9 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             {course.highlights.slice(0, 4).map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-mist"
               >
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-tick" aria-hidden />
                 {highlight}
               </li>
             ))}
@@ -121,49 +122,43 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
           <div className="grid gap-12 lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-16">
             <div className="min-w-0">
               <Reveal>
-                <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-[var(--shadow-lift)]">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] border-2 border-gold-500/50 bg-panel shadow-[var(--shadow-lift)]">
                   <Image
-                    src={course.image}
+                    src={getCourseImage(course.slug)}
                     alt={`${course.title} training at Dream Placers Academy`}
                     fill
-                    priority
-                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    unoptimized
                     className="object-cover"
-                  />
-                  <CourseImageOverlay
-                    title={course.title}
-                    tags={course.technologies.slice(0, 3)}
-                    size="hero"
                   />
                 </div>
               </Reveal>
 
               <Reveal delay={0.1}>
-                <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+                <h2 className="mt-12 font-display text-2xl font-extrabold text-fg md:text-3xl">
                   About this course
                 </h2>
-                <p className="mt-5 text-[0.975rem] leading-relaxed text-slate-600 md:text-base">
+                <p className="mt-5 text-[0.975rem] leading-relaxed text-mist md:text-base">
                   {course.description}
                 </p>
               </Reveal>
 
               <div className="mt-12 grid gap-6 sm:grid-cols-2">
                 <Reveal delay={0.15}>
-                  <div className="h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)]">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+                  <div className="h-full rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint text-accent">
                       <Target className="h-5 w-5" aria-hidden />
                     </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">
+                    <h3 className="mt-5 font-display text-lg font-extrabold text-fg">
                       Who this course is for
                     </h3>
                     <ul className="mt-4 space-y-3">
                       {course.whoIsThisFor.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-mist"
                         >
                           <CircleDot
-                            className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-600"
+                            className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"
                             aria-hidden
                           />
                           {item}
@@ -174,28 +169,28 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
                 </Reveal>
 
                 <Reveal delay={0.22}>
-                  <div className="h-full rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)]">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                  <div className="h-full rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint text-tick">
                       <BadgeCheck className="h-5 w-5" aria-hidden />
                     </span>
-                    <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">
+                    <h3 className="mt-5 font-display text-lg font-extrabold text-fg">
                       What you need to start
                     </h3>
                     <ul className="mt-4 space-y-3">
                       {course.prerequisites.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-mist"
                         >
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-tick"
                             aria-hidden
                           />
                           {item}
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-relaxed text-slate-500">
+                    <p className="mt-5 border-t border-hair pt-4 text-xs leading-relaxed text-soft">
                       Not sure if you qualify? Talk to us — we would rather tell
                       you honestly than enrol you into the wrong course.
                     </p>
@@ -236,18 +231,18 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
                 description="Four modules, each ending in something you have built rather than a test you have passed."
               />
               <Reveal delay={0.15}>
-                <div className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-7">
-                  <h3 className="font-display text-base font-semibold text-ink">
+                <div className="mt-10 rounded-3xl border border-line bg-card p-7">
+                  <h3 className="font-display text-base font-extrabold text-fg">
                     Course highlights
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {course.highlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-3 text-sm text-slate-600"
+                        className="flex items-start gap-3 text-sm text-mist"
                       >
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-tick"
                           aria-hidden
                         />
                         {highlight}
@@ -262,12 +257,12 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
               {course.curriculum.map((module, index) => (
                 <li key={module.title}>
                   <Reveal delay={Math.min(index * 0.08, 0.3)}>
-                    <article className="rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] md:p-8">
+                    <article className="rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] md:p-8">
                       <div className="flex items-baseline gap-4">
-                        <span className="font-display text-sm font-semibold text-brand-600">
+                        <span className="font-display text-sm font-extrabold text-accent">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                        <h3 className="font-display text-xl font-extrabold text-fg">
                           {module.title}
                         </h3>
                       </div>
@@ -275,7 +270,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
                         {module.topics.map((topic) => (
                           <li
                             key={topic}
-                            className="rounded-full bg-slate-50 px-3 py-1.5 text-xs text-slate-600"
+                            className="rounded-full bg-card px-3 py-1.5 text-xs text-mist"
                           >
                             {topic}
                           </li>
@@ -312,21 +307,16 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
       {/* ---------- Careers + outcomes ---------- */}
       <Section tone="dark">
         <div aria-hidden className="grid-lines absolute inset-0 opacity-25" />
-        <div
-          aria-hidden
-          className="absolute left-1/2 top-0 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-brand-600/25 blur-[130px]"
-        />
 
         <Container className="relative">
           <SectionHeading
-            tone="dark"
             eyebrow="After The Course"
             title="Where this course can take you"
             description="The roles this course prepares you to apply for, and the skills you should be able to demonstrate in an interview."
           />
 
           <Reveal delay={0.1}>
-            <div className="mt-14 flex items-center gap-2.5 text-sm font-medium text-cyan-accent">
+            <div className="mt-14 flex items-center gap-2.5 text-sm font-medium text-accent">
               <BriefcaseBusiness className="h-4 w-4" aria-hidden />
               Roles you can apply for
             </div>
@@ -334,7 +324,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
               {course.careerRoles.map((role) => (
                 <li
                   key={role}
-                  className="glass-dark rounded-full px-5 py-2.5 text-sm font-medium text-white"
+                  className="border border-line bg-card rounded-full px-5 py-2.5 text-sm font-medium text-fg"
                 >
                   {role}
                 </li>
@@ -346,12 +336,12 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             {course.outcomes.map((outcome, index) => (
               <li key={outcome}>
                 <Reveal delay={index * 0.08}>
-                  <div className="glass-dark flex items-start gap-4 rounded-3xl p-6">
+                  <div className="border border-line bg-card flex items-start gap-4 rounded-3xl p-6">
                     <Check
-                      className="mt-0.5 h-5 w-5 shrink-0 text-cyan-accent"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
                       aria-hidden
                     />
-                    <span className="text-[0.95rem] leading-relaxed text-slate-200">
+                    <span className="text-[0.95rem] leading-relaxed text-mist">
                       {outcome}
                     </span>
                   </div>
@@ -361,7 +351,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
           </ul>
 
           <Reveal delay={0.2}>
-            <p className="mt-12 max-w-2xl text-sm leading-relaxed text-slate-400">
+            <p className="mt-12 max-w-2xl text-sm leading-relaxed text-soft">
               We provide placement support — resume preparation, mock interviews
               and interview guidance — but hiring decisions belong to the
               employer. We will not promise you a job, and we would be cautious
@@ -384,12 +374,12 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
             {courseIncludes.map((item, index) => (
               <li key={item}>
                 <Reveal delay={Math.min(index * 0.05, 0.3)}>
-                  <div className="flex h-full items-start gap-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-soft)]">
+                  <div className="flex h-full items-start gap-3 rounded-3xl border border-line bg-card p-6 shadow-[var(--shadow-soft)]">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-tick"
                       aria-hidden
                     />
-                    <span className="text-sm leading-relaxed text-slate-600">
+                    <span className="text-sm leading-relaxed text-mist">
                       {item}
                     </span>
                   </div>
@@ -433,7 +423,6 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
               path: `/courses/${course.slug}`,
               duration: toIsoDuration(course.duration),
               mode: course.mode,
-              image: course.image,
             }),
             breadcrumbJsonLd([
               { name: "Home", path: "/" },

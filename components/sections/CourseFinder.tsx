@@ -94,13 +94,12 @@ export function CourseFinder({ courses }: CourseFinderProps) {
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <SectionHeading
-            tone="dark"
             eyebrow="Course Finder"
-            title="Not sure what to study?"
+            title="Not sure what to study?" highlight="to study?"
             description="Answer three quick questions and we will suggest where to start. No phone number needed."
           />
 
-          <div className="flex min-h-[31rem] flex-col rounded-3xl bg-white p-6 text-ink shadow-[var(--shadow-lift)] sm:p-9">
+          <div className="flex min-h-[31rem] flex-col on-light rounded-[1.75rem] bg-surface p-6 text-fg shadow-[var(--shadow-lift)] sm:p-9">
             <div
               className="flex gap-2"
               role="progressbar"
@@ -112,10 +111,10 @@ export function CourseFinder({ courses }: CourseFinderProps) {
               {steps.map((item, index) => (
                 <span
                   key={item.key}
-                  className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100"
+                  className="h-1.5 flex-1 overflow-hidden rounded-full bg-track"
                 >
                   <motion.span
-                    className="block h-full origin-left rounded-full bg-brand-600"
+                    className="block h-full origin-left rounded-full bg-gold-500"
                     initial={false}
                     animate={{ scaleX: index < step ? 1 : 0 }}
                     transition={{ duration: 0.5, ease: premiumEase }}
@@ -138,7 +137,7 @@ export function CourseFinder({ courses }: CourseFinderProps) {
                     <h3
                       ref={panelRef}
                       tabIndex={-1}
-                      className="font-display text-xl font-semibold text-ink outline-none sm:text-2xl"
+                      className="font-display text-xl font-extrabold text-fg outline-none sm:text-2xl"
                     >
                       {current.question}
                     </h3>
@@ -148,11 +147,11 @@ export function CourseFinder({ courses }: CourseFinderProps) {
                           <button
                             type="button"
                             onClick={() => choose(current.key, option.value)}
-                            className="group flex min-h-12 w-full items-center justify-between gap-4 rounded-2xl border border-slate-200 px-5 py-3 text-left text-[0.95rem] text-slate-700 transition-colors duration-300 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-700"
+                            className="group flex min-h-12 w-full items-center justify-between gap-4 rounded-2xl border border-line px-5 py-3 text-left text-[0.95rem] text-mist transition-colors duration-300 hover:border-gold-500 hover:bg-tint hover:text-accent"
                           >
                             {option.label}
                             <ArrowRight
-                              className="h-4 w-4 shrink-0 text-slate-300 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-600"
+                              className="h-4 w-4 shrink-0 text-mist transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
                               aria-hidden
                             />
                           </button>
@@ -163,7 +162,7 @@ export function CourseFinder({ courses }: CourseFinderProps) {
                       <button
                         type="button"
                         onClick={() => goTo(step - 1)}
-                        className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-4 text-sm font-medium text-slate-500 hover:text-ink"
+                        className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-4 text-sm font-medium text-soft hover:text-fg"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden />
                         Back
@@ -172,33 +171,33 @@ export function CourseFinder({ courses }: CourseFinderProps) {
                   </>
                 ) : course && result ? (
                   <>
-                    <p className="text-sm font-medium text-slate-500">
+                    <p className="text-sm font-medium text-soft">
                       We suggest starting with
                     </p>
                     <h3
                       ref={panelRef}
                       tabIndex={-1}
-                      className="mt-2 font-display text-3xl font-semibold text-brand-600 outline-none sm:text-4xl"
+                      className="mt-2 text-gold-gradient pb-1 font-display text-3xl font-black outline-none sm:text-4xl"
                     >
                       {course.title}
                     </h3>
-                    <p className="mt-4 text-[0.95rem] leading-relaxed text-slate-600">
+                    <p className="mt-4 text-[0.95rem] leading-relaxed text-mist">
                       {result.reason}
                     </p>
 
-                    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-y border-slate-100 py-4 text-sm">
+                    <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-y border-hair py-4 text-sm">
                       <div className="flex items-center gap-2">
-                        <Clock className="h-4 w-4 text-brand-600" aria-hidden />
+                        <Clock className="h-4 w-4 text-accent" aria-hidden />
                         <dt className="sr-only">Duration</dt>
                         <dd className="font-semibold">{course.duration}</dd>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Signal className="h-4 w-4 text-brand-600" aria-hidden />
+                        <Signal className="h-4 w-4 text-accent" aria-hidden />
                         <dt className="sr-only">Level</dt>
                         <dd className="font-semibold">{course.level}</dd>
                       </div>
                       <div className="w-full">
-                        <dt className="text-slate-500">Jobs it prepares you to apply for</dt>
+                        <dt className="text-soft">Jobs it prepares you to apply for</dt>
                         <dd className="mt-1 font-medium">
                           {course.careerRoles.slice(0, 3).join(", ")}
                         </dd>
@@ -215,13 +214,13 @@ export function CourseFinder({ courses }: CourseFinderProps) {
                       </Button>
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-6 text-sm text-slate-500">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-6 text-sm text-soft">
                       {alternate ? (
                         <p>
                           Also worth a look:{" "}
                           <Link
                             href={`/courses/${alternate.slug}`}
-                            className="font-semibold text-brand-600 underline-offset-4 hover:underline"
+                            className="font-semibold text-accent underline-offset-4 hover:underline"
                           >
                             {alternate.title}
                           </Link>
@@ -230,7 +229,7 @@ export function CourseFinder({ courses }: CourseFinderProps) {
                       <button
                         type="button"
                         onClick={restart}
-                        className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-ink"
+                        className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-fg"
                       >
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden />
                         Start again

@@ -158,7 +158,7 @@ export const guides: Guide[] = [
       {
         heading: "Choose full-stack if you have the time",
         paragraphs: [
-          "You learn both sides and can build a complete application alone. The cost is time. Our full-stack course runs for six months, against three for front-end or back-end on its own.",
+          "You learn both sides and can build a complete application alone. The cost is time. Our MERN Stack Developer course, which covers both, runs for six months, against three for front-end or back-end on its own.",
           "Do not pick it only because it sounds bigger. Someone who knows one side well will usually interview better than someone who knows both sides a little.",
         ],
       },
