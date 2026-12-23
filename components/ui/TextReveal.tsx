@@ -57,17 +57,19 @@ export function TextReveal({
       className: cn("[text-wrap:balance]", className),
       "aria-label": text,
     },
-    words.map((word, index) =>
+    words.flatMap((word, index) => [
+      // A real space, not a margin: search engines read the raw text.
+      index > 0 ? " " : null,
       createElement(
         "span",
         {
           key: `${word}-${index}`,
           "aria-hidden": true,
           className:
-            "mr-[0.25em] inline-block overflow-hidden pb-[0.12em] align-bottom",
+            "inline-block overflow-hidden pb-[0.12em] align-bottom",
         },
         createElement("span", { "data-word": true, className: "inline-block" }, word),
       ),
-    ),
+    ]),
   );
 }

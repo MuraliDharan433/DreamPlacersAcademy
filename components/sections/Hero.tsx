@@ -77,7 +77,7 @@ export function Hero() {
             </motion.div>
 
             <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.25rem,6.5vw,5.25rem)] font-semibold leading-[1] tracking-[-0.04em] text-ink">
-              <TextReveal as="span" immediate delay={0.15} text="Learn. Build." />
+              <TextReveal as="span" immediate delay={0.15} text="Learn. Build." />{" "}
               <TextReveal
                 as="span"
                 immediate
