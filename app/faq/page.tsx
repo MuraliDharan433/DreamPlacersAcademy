@@ -21,7 +21,7 @@ export default async function FaqPage() {
     <>
       <PageHeader
         eyebrow="FAQ"
-        title="Questions we get asked before every batch"
+        title="Questions we get asked before every batch" highlight="before every batch"
         description="Grouped by topic and answered without marketing language. If your question is not here, call or WhatsApp us and ask it directly."
       />
 
@@ -30,7 +30,7 @@ export default async function FaqPage() {
           <div className="flex flex-col gap-16">
             {categories.map((category) => (
               <div key={category}>
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                <h2 className="font-display text-2xl font-extrabold text-fg">
                   {category}
                 </h2>
                 <div className="mt-7">

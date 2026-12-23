@@ -1,28 +1,10 @@
 /**
- * ⚠️ SAMPLE DATA — placeholder only, do not publish as-is.
+ * Companies that have hired graduates of this academy.
  *
- * These are generic, fictional company names — not real businesses — used
- * to show how the scrolling strip looks with content. Displaying a specific
- * real company here states, implicitly, that the company has hired
- * graduates of this academy. That must be true before publishing — listing
- * a well-known company (MNC or otherwise) that never actually hired from
- * here is a false-endorsement claim, not just inaccurate marketing copy.
+ * Empty on purpose: the homepage strip stays hidden until there is a real name
+ * here. Naming a company says it hired from here, so only add ones that did,
+ * and get permission before using a company's logo.
  *
- * Replace these with the real names of companies that have hired your
- * graduates. If you want company logos rather than name pills, you will
- * also need that company's permission to display their mark.
+ *   export const hiringPartners: string[] = ["Company One", "Company Two"];
  */
-export const hiringPartners: string[] = [
-  "PixelForge Studios",
-  "Nexora Technologies",
-  "BrightPath Software Solutions",
-  "Crestline Digital",
-  "Harbor Systems",
-  "Bluewave Technologies",
-  "Skyline InfoTech",
-  "Vertex Cloud Systems",
-  "Clearwave Analytics",
-  "Quantify Data Labs",
-  "Orbitel Systems",
-  "Meridian Softworks",
-];
+export const hiringPartners: string[] = [];

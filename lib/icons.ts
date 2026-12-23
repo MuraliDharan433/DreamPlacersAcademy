@@ -1,6 +1,7 @@
 import {
   Binoculars,
   Briefcase,
+  Clock,
   Code2,
   Compass,
   Crosshair,
@@ -11,6 +12,7 @@ import {
   Rocket,
   ShieldCheck,
   Users,
+  Wallet,
 } from "lucide-react";
 import type { IconMap } from "@/types";
 
@@ -31,4 +33,6 @@ export const iconMap: IconMap = {
   binoculars: Binoculars,
   lightbulb: Lightbulb,
   target: Crosshair,
+  clock: Clock,
+  wallet: Wallet,
 };

@@ -32,8 +32,8 @@ export const batchFormats: { label: string; detail: string }[] = [
 ];
 
 /**
- * Course copy carried over from the existing dreamplacersacademy.com site.
- * `tagline` is the original card description, word for word. Curriculum,
+ * `tagline` says what the student will do, in plain words. `featured` picks the
+ * three home page cards: one each from development, testing and data. Curriculum,
  * highlights and outcomes are drafted for the detail pages — review them
  * against what is actually taught before launch.
  */
@@ -43,14 +43,13 @@ export const courses: Course[] = [
     slug: "front-end-development",
     title: "Front-End Development",
     tagline:
-      "Creative Frontend Developer skilled in HTML, CSS, JavaScript and a framework of your choice — React, Angular or Next.js — building responsive, user-friendly web interfaces with modern design principles.",
+      "Build the part of a website people see and use. Learn HTML, CSS and JavaScript, then specialise in React, Angular or Next.js.",
     description:
       "Learn to build the interfaces people actually use. Starting from HTML and CSS fundamentals and moving through modern JavaScript, you will then specialise in React, Angular or Next.js — three distinct, in-demand tracks — and build responsive, accessible interfaces and deploy them, with every concept practised in the session it is introduced in.",
     duration: "3 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Web Development",
-    image: "/assets/Images/illustrations/course-web-development.svg",
     technologies: ["HTML5", "CSS3", "JavaScript", "React", "Angular", "Next.js", "Git", "Bootstrap"],
     highlights: [
       "Choose a specialisation track: React, Angular or Next.js",
@@ -140,21 +139,20 @@ export const courses: Course[] = [
         stack: ["React", "React Router", "State management"],
       },
     ],
-    featured: true,
+    featured: false,
   },
   {
     id: "crs-002",
     slug: "back-end-development",
     title: "Back-End Development",
     tagline:
-      "Backend Developer specializing in server-side logic, database management, API integration, and ensuring efficient, secure, and scalable web applications.",
+      "Build what runs behind the screen: servers, databases and APIs, using Node.js, Express, MongoDB and MySQL.",
     description:
       "Everything that runs behind the interface. You will design REST APIs, model data in a real database, handle authentication and security properly, and deploy a working server — the skills back-end interviews are built around.",
     duration: "3 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Web Development",
-    image: "/assets/Images/illustrations/course-web-development.svg",
     technologies: ["Node.js", "Express", "MongoDB", "MySQL", "REST APIs", "JWT"],
     highlights: [
       "Design and build APIs from the first week",
@@ -222,21 +220,20 @@ export const courses: Course[] = [
         stack: ["Node.js", "MongoDB", "Mongoose"],
       },
     ],
-    featured: true,
+    featured: false,
   },
   {
     id: "crs-003",
     slug: "full-stack-development",
-    title: "Full-Stack Development",
+    title: "MERN Stack Developer",
     tagline:
-      "Full Stack Developer skilled in both frontend and backend development, building dynamic, responsive, and scalable web applications with seamless integration.",
+      "Learn full-stack web development with MongoDB, Express, React and Node.js, and finish able to build a complete application on your own.",
     description:
       "Our most complete programme. Front-end and back-end taught as one connected skill, finishing with a full application you have built, integrated and deployed yourself — the strongest portfolio piece we produce.",
     duration: "6 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Web Development",
-    image: "/assets/Images/illustrations/course-web-development.svg",
     technologies: ["React", "Node.js", "Express", "MongoDB", "MySQL", "Git"],
     highlights: [
       "Complete front-end and back-end coverage",
@@ -311,14 +308,13 @@ export const courses: Course[] = [
     slug: "ui-testing",
     title: "UI Testing",
     tagline:
-      "UI Test Engineer skilled in both manual and automated web testing — validating that what users see and click actually works, then automating it with Selenium.",
+      "Find what breaks on a website before users do. Start with manual testing, then automate it with Selenium.",
     description:
       "Everything a user touches on screen, tested properly. You will start with manual UI testing — functional, cross-browser and regression checks — then move into the Automation track and rebuild those same checks with Selenium, so a full regression pass runs in minutes instead of a day of clicking.",
     duration: "2 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["Manual Testing", "Selenium", "Java", "TestNG", "Cross-Browser Testing", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -400,21 +396,20 @@ export const courses: Course[] = [
         stack: ["Manual Testing", "Selenium", "TestNG"],
       },
     ],
-    featured: false,
+    featured: true,
   },
   {
     id: "crs-007",
     slug: "mobile-testing",
     title: "Mobile Testing",
     tagline:
-      "Mobile Test Engineer skilled in both manual and automated testing for Android and iOS apps — from usability checks to Appium automation.",
+      "Test Android and iOS apps the way people really use them, then automate the checks with Appium.",
     description:
       "Apps break differently than websites — devices, OS versions and gestures all add failure points a web tester never sees. You will learn manual mobile testing first, then move into the Automation track and script the same checks with Appium so they run unattended across devices.",
     duration: "2 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["Manual Testing", "Appium", "Java", "Android Testing", "iOS Testing", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -503,14 +498,13 @@ export const courses: Course[] = [
     slug: "api-testing",
     title: "API Testing",
     tagline:
-      "API Test Engineer skilled in both manual and automated API testing with Postman and REST Assured — validating services before the UI ever sees them.",
+      "Test the services behind an app before the screens exist, using Postman and REST Assured.",
     description:
       "Most defects are cheaper to catch at the API layer than the UI. You will learn manual API testing with Postman — requests, responses, status codes and auth — then move into the Automation track and script the same validations with REST Assured so they run in every build.",
     duration: "2 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["Postman", "REST Assured", "Java", "JSON", "API Testing", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -599,14 +593,13 @@ export const courses: Course[] = [
     slug: "database-testing",
     title: "Database Testing",
     tagline:
-      "Database Test Engineer skilled in both manual and automated data validation — SQL queries and scripted checks that catch what the UI hides.",
+      "Use SQL to check that the data behind an application is correct, and catch the errors a screen hides.",
     description:
       "Bad data breaks products in ways the UI never shows you. You will learn manual database testing — writing SQL to validate data directly against business rules — then move into the Automation track and script those same checks so they run automatically after every release.",
     duration: "2 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Quality Engineering",
-    image: "/assets/Images/illustrations/course-quality-engineering.svg",
     technologies: ["SQL", "Manual Testing", "JDBC", "Java", "MySQL", "JIRA"],
     highlights: [
       "Choose a track: Manual or Automation",
@@ -695,14 +688,13 @@ export const courses: Course[] = [
     slug: "devops-engineer",
     title: "DevOps Engineer",
     tagline:
-      "DevOps or AWS Cloud specialist — CI/CD pipelines, containers, automation and cloud infrastructure, taught on a working environment you build, break and repair yourself.",
+      "Automate how software is released and run, with Docker, Jenkins, Kubernetes and AWS. You practise on a setup you build, break and repair yourself.",
     description:
       "The delivery side of software. Linux, containers and CI/CD form the shared foundation, then you pick a track: go deeper on DevOps pipelines and orchestration, or specialise in AWS Cloud infrastructure — so deployment stops being someone else's job.",
     duration: "4 months",
     level: "Intermediate",
     mode: "Hybrid",
     category: "Cloud & Infrastructure",
-    image: "/assets/Images/illustrations/course-cloud-infrastructure.svg",
     technologies: ["Linux", "Git", "Docker", "Jenkins", "Kubernetes", "AWS"],
     highlights: [
       "Choose a specialisation track: DevOps or AWS Cloud",
@@ -792,14 +784,13 @@ export const courses: Course[] = [
     slug: "data-analyst",
     title: "Data Analyst",
     tagline:
-      "Data Analyst skilled in data collection, visualization, and interpretation to deliver actionable insights and support data-driven decision-making.",
+      "Turn raw numbers into answers a business can use, with Excel, SQL, Python, Power BI and Tableau.",
     description:
       "Turn raw data into decisions. Excel, SQL, Python and Power BI taught against messy real datasets, ending with dashboards and analysis you can walk an interviewer through.",
     duration: "3 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Data & Analytics",
-    image: "/assets/Images/illustrations/course-data-analytics.svg",
     technologies: ["Excel", "SQL", "Python", "Power BI", "Tableau", "Statistics"],
     highlights: [
       "Real datasets, not tidy sample files",
@@ -867,21 +858,20 @@ export const courses: Course[] = [
         stack: ["SQL", "Python", "Power BI"],
       },
     ],
-    featured: false,
+    featured: true,
   },
   {
     id: "crs-008",
     slug: "ai-and-ml",
     title: "AI & Machine Learning",
     tagline:
-      "AI & Machine Learning Engineer skilled in Python, machine learning algorithms and deep learning, building and deploying real predictive models.",
+      "Train models that make predictions from data, using Python, Scikit-learn and TensorFlow.",
     description:
       "From Python and statistics through to trained, deployed models. You will build machine learning models on real datasets, get a working introduction to deep learning and modern AI tools, and finish with a deployed project you can explain end to end in an interview.",
     duration: "4 months",
     level: "Intermediate",
     mode: "Hybrid",
     category: "Data & Analytics",
-    image: "/assets/Images/illustrations/course-data-analytics.svg",
     technologies: ["Python", "NumPy", "pandas", "Scikit-learn", "TensorFlow", "SQL"],
     highlights: [
       "Real datasets, not tidy textbook examples",
@@ -956,14 +946,13 @@ export const courses: Course[] = [
     slug: "ui-ux-design",
     title: "UI/UX Design",
     tagline:
-      "UI/UX Designer skilled in user research, wireframing, prototyping and visual design — designing digital products people can actually use.",
+      "Design apps people find easy to use, from research and wireframes to clickable prototypes in Figma.",
     description:
       "Design that starts with the user, not the canvas. You will learn how to research a real problem, structure it into wireframes and user flows, then design a polished, consistent interface in Figma — and hand it off the way a design team actually works with developers, with a portfolio case study to show for it.",
     duration: "2.5 months",
     level: "Beginner",
     mode: "Hybrid",
     category: "Design",
-    image: "/assets/Images/illustrations/course-design.svg",
     technologies: ["Figma", "Wireframing", "Prototyping", "User Research", "Design Systems", "Adobe XD"],
     highlights: [
       "Full process: research → wireframes → high-fidelity UI → prototype",

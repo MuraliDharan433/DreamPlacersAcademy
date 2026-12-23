@@ -18,19 +18,19 @@ export function LegalContent({ updated, clauses }: LegalContentProps) {
   return (
     <Section size="compact">
       <Container size="narrow">
-        <p className="text-sm text-slate-500">Last updated {updated}</p>
+        <p className="text-sm text-soft">Last updated {updated}</p>
 
         <div className="mt-12 flex flex-col gap-12">
           {clauses.map((clause, index) => (
             <Reveal key={clause.heading} delay={Math.min(index * 0.05, 0.25)}>
               <section>
-                <h2 className="text-2xl font-semibold tracking-tight text-ink">
+                <h2 className="text-2xl font-semibold tracking-tight text-fg">
                   {clause.heading}
                 </h2>
                 {clause.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph.slice(0, 40)}
-                    className="mt-4 text-[0.95rem] leading-relaxed text-slate-600"
+                    className="mt-4 text-[0.95rem] leading-relaxed text-mist"
                   >
                     {paragraph}
                   </p>
@@ -40,11 +40,11 @@ export function LegalContent({ updated, clauses }: LegalContentProps) {
                     {clause.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex gap-3 text-[0.95rem] leading-relaxed text-slate-600"
+                        className="flex gap-3 text-[0.95rem] leading-relaxed text-mist"
                       >
                         <span
                           aria-hidden
-                          className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-brand-600"
+                          className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-500"
                         />
                         {bullet}
                       </li>

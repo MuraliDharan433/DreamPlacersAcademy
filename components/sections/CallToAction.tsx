@@ -19,20 +19,20 @@ export function CallToAction({
   return (
     <Section tone="muted" size="compact">
       <Container>
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-navy px-8 py-16 md:px-16 md:py-24">
+        <div className="relative on-dark overflow-hidden rounded-[2.5rem] bg-panel px-8 py-16 md:px-16 md:py-24">
           <div aria-hidden className="grid-lines absolute inset-0 opacity-30" />
           <div
             aria-hidden
-            className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-brand-600/25 blur-[120px]"
+            className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-royal/40 blur-[120px]"
           />
 
           <div className="relative max-w-2xl">
             <TextReveal
               text={title}
-              className="font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.05] text-white"
+              className="font-display text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-[1.05] text-fg"
             />
             <Reveal delay={0.1}>
-              <p className="mt-6 text-base leading-relaxed text-slate-300 md:text-lg">
+              <p className="mt-6 text-base leading-relaxed text-mist md:text-lg">
                 {description}
               </p>
             </Reveal>
@@ -44,7 +44,7 @@ export function CallToAction({
                 </Button>
                 <Button
                   href={telHref(siteConfig.phone)}
-                  variant="inverse"
+                  variant="secondary"
                   size="lg"
                 >
                   <Phone className="h-4 w-4" aria-hidden />

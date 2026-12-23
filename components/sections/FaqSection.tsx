@@ -20,7 +20,7 @@ export function FaqSection({ faqs, showContactLink = true }: FaqSectionProps) {
           <div>
             <SectionHeading
               eyebrow="FAQ"
-              title="Questions worth asking before you enrol"
+              title="Questions worth asking before you enrol" highlight="before you enrol"
               description="If something is not covered here, ask us directly. We would rather answer it now than have you find out later."
             />
             {showContactLink ? (

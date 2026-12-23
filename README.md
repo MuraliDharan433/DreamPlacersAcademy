@@ -15,7 +15,7 @@ over from the existing site; the design system is this project's own.
 | Scroll motion   | GSAP + ScrollTrigger                     |
 | Smooth scroll   | Lenis                                    |
 | Icons           | Lucide React                             |
-| Fonts           | `next/font` — Sora (display), Inter (UI) |
+| Fonts           | `next/font` — Inter Tight, Inter, JetBrains Mono |
 
 ## Commands
 
@@ -36,8 +36,8 @@ npm run typecheck
 
 ## Pages
 
-`/` · `/about` · `/courses` · `/courses/[slug]` (6 courses) · `/faq` ·
-`/contact` · `/privacy` · `/terms`, plus `sitemap.xml`, `robots.txt` and a 404.
+`/` · `/about` · `/courses` · `/courses/[slug]` (11 courses) · `/placements` ·
+`/guides` · `/guides/[slug]` (3 guides) · `/faq` · `/contact` · `/privacy` · `/terms`, plus `sitemap.xml`, `robots.txt` and a 404.
 Every route is prerendered as static HTML.
 
 ## Structure
@@ -59,25 +59,25 @@ styles/       globals.css — theme tokens and base layer
 public/assets/Images/   Site imagery (see below)
 ```
 
-## Replace the placeholder images
+## Brand: Midnight Gold
 
-`public/assets/Images` currently holds generated placeholder art at **exactly the
-filenames the old site used**. Copy your real `assets/Images` folder over it and
-every image resolves — no code changes:
+Tokens live in `styles/globals.css`.
 
-```
-public/assets/Images/Logo Image.png
-public/assets/Images/Cricle Logo Image.png
-public/assets/Images/Persons Image.webp
-public/assets/Images/Frontend Developer.webp
-public/assets/Images/Backend Developer.webp
-public/assets/Images/Fullstack Developer.webp
-public/assets/Images/Test Engineer.webp
-public/assets/Images/DevOps engineer.webp
-public/assets/Images/Data Anal.webp
-public/assets/Images/background/Hero Page Background.webp
-public/assets/Images/background/About Page Bg.webp
-```
+- **Dark** (`on-dark`: midnight, gold, a royal blue glow) is for the short, bold
+  parts: hero and page headers, course finder, callback section, footer.
+- **Light** (`on-light`, the default) is for everything people read. Gold text
+  is a deeper shade there, because the brand gold is unreadable on white.
+- Wrap a block in either class and the colours inside follow. Use the surface
+  tokens (`text-fg`, `text-mist`, `text-accent`, `bg-card`, `border-line`), not
+  fixed colours.
+- **Fonts**: the brand sheet names Helvetica Neue Black and Menlo, which only
+  Apple devices have. Inter Tight and JetBrains Mono stand in for them.
+- **Headlines**: pass `highlight` to set the key words in the gold gradient.
+- **Course art** is one 16:9 SVG per course slug, in
+  `public/assets/Images/courses`. A new course needs its own file there.
+- **Logo**: `Cricle Logo Image.png` (transparent) and `Logo Image.png` (on
+  midnight), in `public/assets/Images`. Never stretch or recolour it.
+- No prices, discounts, offers or Google rating anywhere on the site.
 
 ## SEO
 
@@ -92,6 +92,9 @@ public/assets/Images/background/About Page Bg.webp
   `en-IN` locale, `max-image-preview:large` for Google, geo meta tags.
 - **Open Graph** — a generated 1200×630 card at `app/opengraph-image.tsx`,
   wired into every page through `createMetadata`.
+- **Guides** — `/guides` answers what students search for before they pick an
+  institute. Add articles in `data/guides.ts`; bump `contentUpdated` in
+  `data/site.ts` when copy changes so the sitemap reports it.
 - **Crawlability** — `sitemap.xml` (course pages weighted 0.8), `robots.txt`,
   `manifest.webmanifest`, one `<h1>` per page, alt text on every image.
 - **Local content** — the "Where We Are" section names the campus locality,
@@ -138,26 +141,36 @@ The enquiry form posts to your existing Formspree endpoint
 
 ## Before launch
 
+- **Point the domain here.** `dreamplacersacademy.com` still serves the old
+  GitHub Pages site. `siteConfig.url` has no `www` because the domain redirects
+  `www` to the bare name; keep that redirect on the new host.
+- **Confirm the numbers.** `1000+` trained and `500+` placed in `data/stats.ts`
+  need to match the academy's own records.
+- **Google Search Console** — paste the verification code into
+  `googleSiteVerification` in `data/site.ts`, deploy, then submit `sitemap.xml`.
 - **Social links** — Instagram and Facebook are `#` placeholders in
-  `data/site.ts`, carried over from the old site.
-- **Pincode** — deliberately left out of the address rather than guessed. Add it
-  to `data/site.ts` once confirmed.
-- **Privacy and Terms** — drafts. They avoid invented retention periods and
-  refund percentages, and point at your enrolment agreement for the binding
-  terms. Have them reviewed.
-- **FAQ answers** — drafted, and deliberately free of placement percentages or
-  guarantees. Add real figures only where you can back them.
+  `data/site.ts`. They stay hidden until they hold a real link.
+- **Pincode** — left out of the address rather than guessed.
+- **Privacy and Terms** — drafts. Have them reviewed.
 - **Course curricula, durations and levels** — drafted for the detail pages.
   Check them against what you actually teach.
 
-## Not built (deliberately)
+## Placements, reviews and hiring partners
 
-Testimonials, placement statistics, student projects and a photo gallery were
-part of the original brief but are **not** in this build, because there is no
-real data for them. Publishing invented student names, employers or salary
-figures for a real institute is a liability, not a design detail. Send real
-content and each section can be added — the card and section patterns are
-already in place.
+`data/placements.ts`, `data/reviews.ts` and `data/hiringPartners.ts` are empty
+on purpose. Each section stays hidden until its file has a real record, then
+appears on its own; the format is in the comment at the top of each file.
+Invented students, reviews or employers are a legal and reputational risk for a
+real institute, so only add what you can show proof of.
+
+## Enrolment features
+
+- **Course finder** — three questions to one course. Rules in `lib/courseFinder.ts`.
+- **Callback form** — `ContactForm` with `compact`, on the home, about, courses,
+  course, placements and guide pages through `EnquirySection`.
+- **Mobile action bar** — Call, WhatsApp and Enquire, on phones only.
+- **Bracket cursor** — `components/layout/BracketCursor.tsx`. Mouse users only,
+  off for reduced motion.
 
 ## Swapping static data for the REST API (Phase 2)
 

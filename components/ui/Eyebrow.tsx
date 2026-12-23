@@ -2,27 +2,19 @@ import { cn } from "@/lib/utils";
 
 interface EyebrowProps {
   children: string;
-  tone?: "light" | "dark";
   className?: string;
 }
 
-/** Small label above a section heading, with a leading accent rule. */
-export function Eyebrow({ children, tone = "light", className }: EyebrowProps) {
+/** Small gold label above a section heading, with a leading accent rule. */
+export function Eyebrow({ children, className }: EyebrowProps) {
   return (
     <p
       className={cn(
-        "flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em]",
-        tone === "dark" ? "text-brand-300" : "text-brand-600",
+        "flex items-center gap-3 text-[0.8rem] font-bold uppercase tracking-[0.18em] text-accent",
         className,
       )}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "h-px w-8",
-          tone === "dark" ? "bg-brand-400/60" : "bg-brand-500/50",
-        )}
-      />
+      <span aria-hidden className="h-px w-8 bg-gold-500/60" />
       {children}
     </p>
   );

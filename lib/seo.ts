@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { courses } from "@/data/courses";
-import { mapsUrl, serviceAreas, siteConfig } from "@/data/site";
+import { contentUpdated, mapsUrl, serviceAreas, siteConfig } from "@/data/site";
+import type { Course, Guide } from "@/types";
 
 interface PageMetaInput {
   title: string;
@@ -80,6 +81,11 @@ export function organizationJsonLd() {
       addressRegion: address.state,
       addressCountry: "IN",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
+    },
     hasMap: mapsUrl,
     openingHoursSpecification: [
       {
@@ -136,6 +142,56 @@ export function organizationJsonLd() {
   };
 }
 
+/** Tells Google the site name to print above results. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    url: `${siteConfig.url}/`,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+}
+
+/** The catalogue page as an ordered list of course URLs. */
+export function courseListJsonLd(items: Pick<Course, "slug" | "title">[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((course, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: course.title,
+      url: `${siteConfig.url}/courses/${course.slug}`,
+    })),
+  };
+}
+
+export function articleJsonLd(guide: Guide) {
+  const organization = {
+    "@type": "Organization",
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.url,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    mainEntityOfPage: `${siteConfig.url}/guides/${guide.slug}`,
+    image: `${siteConfig.url}${ogImage.url}`,
+    dateModified: contentUpdated,
+    inLanguage: "en-IN",
+    author: organization,
+    publisher: organization,
+  };
+}
+
 export function faqJsonLd(items: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -159,7 +215,6 @@ export function courseJsonLd(input: {
   /** ISO 8601 duration, e.g. "P3M" for three months. */
   duration?: string;
   mode?: string;
-  image?: string;
 }) {
   const courseMode =
     input.mode === "Online"
@@ -174,8 +229,7 @@ export function courseJsonLd(input: {
     name: input.name,
     description: input.description,
     url: `${siteConfig.url}${input.path}`,
-    // encodeURI: asset filenames contain spaces, which are invalid in a URL.
-    ...(input.image ? { image: encodeURI(`${siteConfig.url}${input.image}`) } : {}),
+    image: `${siteConfig.url}${ogImage.url}`,
     inLanguage: "en-IN",
     provider: {
       "@type": "EducationalOrganization",
@@ -201,12 +255,14 @@ export function courseJsonLd(input: {
   };
 }
 
-/** "6 months" → "P6M", so schema.org gets a valid ISO 8601 duration. */
+/** "6 months" → "P6M" and "2.5 months" → "P2M15D", so schema.org gets a valid ISO 8601 duration. */
 export function toIsoDuration(duration: string): string | undefined {
-  const match = duration.match(/(\d+)\s*(month|week|year)/i);
+  const match = duration.match(/(\d+)(\.5)?\s*(month|week|year)/i);
   if (!match) return undefined;
 
-  const [, value, unit] = match;
+  const [, value, half, unit] = match;
+  if (half && unit.toLowerCase().startsWith("month")) return `P${value}M15D`;
+
   const code = unit.toLowerCase().startsWith("month")
     ? "M"
     : unit.toLowerCase().startsWith("week")

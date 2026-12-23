@@ -16,7 +16,7 @@ export function Pillars({ pillars }: PillarsProps) {
       <Container>
         <SectionHeading
           eyebrow="What Drives Us"
-          title="Our Mission"
+          title="Our Mission" highlight="Mission"
           description="Why the academy exists, what we do about it, and what we hold ourselves to."
         />
 
@@ -27,15 +27,15 @@ export function Pillars({ pillars }: PillarsProps) {
             return (
               <li key={pillar.id} className="h-full">
                 <Reveal delay={index * 0.08} className="h-full">
-                  <article className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-8 shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+                  <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-8 shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tint text-accent">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <div className="mt-6">
-                      <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+                      <h3 className="font-display text-xl font-extrabold text-fg">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-600">
+                      <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">
                         {pillar.description}
                       </p>
                     </div>

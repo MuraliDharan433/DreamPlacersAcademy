@@ -5,19 +5,21 @@ export const siteConfig: SiteConfig = {
   shortName: "Dream Placers",
   tagline: "Learn. Build. Get Placed.",
   description:
-    "Dream Placers Academy is a trusted IT training institute in Chennai offering job-oriented courses in Full-Stack Development, DevOps, Manual & Automation Testing, Data Analytics and AI & Machine Learning — with real, hands-on placement support.",
-  url: "https://www.dreamplacersacademy.com",
+    "Dream Placers Academy is an IT training institute in Chennai with job-focused courses in Full-Stack Development, DevOps, Manual & Automation Testing, Data Analytics and AI & Machine Learning, taught through real projects with placement support.",
+  // No "www": the domain redirects www here, and canonicals must not redirect.
+  url: "https://dreamplacersacademy.com",
   phone: "+919384888770",
   phoneDisplay: "93848 88770",
   whatsapp: "919384888770",
   email: "dreamplacersacademy@gmail.com",
   address: {
-    line1: "Crown SM Plaza",
+    line1: "2nd Floor, Crown SM Plaza",
     line2: "Velachery Tambaram Main Road, Santhospuram",
     city: "Chennai",
     state: "Tamil Nadu",
     // Pincode intentionally omitted — add it here once confirmed.
   },
+  geo: { latitude: 12.9194, longitude: 80.1698 },
   hours: "Mon – Sat · 9:00 AM to 8:00 PM",
   socials: [
     { label: "Instagram", href: "#" },
@@ -25,6 +27,14 @@ export const siteConfig: SiteConfig = {
     { label: "Facebook", href: "#" },
   ],
 };
+
+/** Socials with a real link. Placeholders ("#") stay hidden until filled in. */
+export const activeSocials = siteConfig.socials.filter((social) =>
+  social.href.startsWith("http"),
+);
+
+/** Date the site copy last changed. Bump it with content edits; the sitemap reports it to Google. */
+export const contentUpdated = "2026-12-23";
 
 /** Prefilled WhatsApp message used by every enquiry CTA on the site. */
 export const whatsappMessage =
@@ -85,7 +95,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Front-End Development", href: "/courses/front-end-development" },
       { label: "Back-End Development", href: "/courses/back-end-development" },
-      { label: "Full-Stack Development", href: "/courses/full-stack-development" },
+      { label: "MERN Stack Developer", href: "/courses/full-stack-development" },
       { label: "All Courses", href: "/courses" },
     ],
   },
@@ -112,6 +122,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "About Us", href: "/about" },
       { label: "Placements", href: "/placements" },
+      { label: "Guides", href: "/guides" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
     ],

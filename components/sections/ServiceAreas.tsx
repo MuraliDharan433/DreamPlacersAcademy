@@ -21,15 +21,15 @@ export function ServiceAreas() {
           <div>
             <SectionHeading
               eyebrow="Where We Are"
-              title="An IT training institute in the heart of Chennai"
+              title="An IT training institute near Velachery and Tambaram" highlight="Velachery and Tambaram"
               description="Our campus is on Velachery Tambaram Main Road at Santhospuram, within easy reach of the southern suburbs. Students across Tamil Nadu join the same live sessions online."
             />
 
             <Reveal delay={0.15} className="mt-9">
-              <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)]">
-                <p className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-slate-600">
+              <div className="rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)]">
+                <p className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-mist">
                   <MapPin
-                    className="mt-1 h-4 w-4 shrink-0 text-brand-600"
+                    className="mt-1 h-4 w-4 shrink-0 text-accent"
                     aria-hidden
                   />
                   <span>
@@ -53,14 +53,14 @@ export function ServiceAreas() {
 
           <div className="flex flex-col gap-10">
             <Reveal delay={0.1}>
-              <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+              <h3 className="font-display text-lg font-extrabold text-fg">
                 Easy to reach from
               </h3>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {serviceAreas.neighbourhoods.map((area) => (
                   <li
                     key={area}
-                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600"
+                    className="rounded-full border border-line bg-card px-4 py-2 text-sm text-mist"
                   >
                     {area}
                   </li>
@@ -69,10 +69,10 @@ export function ServiceAreas() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
+              <h3 className="font-display text-lg font-extrabold text-fg">
                 Learning online from across Tamil Nadu
               </h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-600">
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-mist">
                 Every classroom session is also delivered live online, so you can
                 train with us without relocating.
               </p>
@@ -80,7 +80,7 @@ export function ServiceAreas() {
                 {serviceAreas.cities.map((city) => (
                   <li
                     key={city}
-                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600"
+                    className="rounded-full border border-line bg-card px-4 py-2 text-sm text-mist"
                   >
                     {city}
                   </li>

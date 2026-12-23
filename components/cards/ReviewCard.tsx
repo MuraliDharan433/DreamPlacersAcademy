@@ -12,7 +12,7 @@ interface ReviewCardProps {
 export function ReviewCard({ review, index = 0 }: ReviewCardProps) {
   return (
     <MotionCard index={index}>
-      <article className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-brand-200">
+      <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-gold-500/70">
         <div className="flex items-center justify-between gap-4">
           <div
             className="flex items-center gap-0.5"
@@ -27,25 +27,25 @@ export function ReviewCard({ review, index = 0 }: ReviewCardProps) {
                   "h-4 w-4",
                   starIndex < review.rating
                     ? "fill-amber-400 text-amber-400"
-                    : "fill-slate-200 text-slate-200",
+                    : "fill-track text-mist",
                 )}
               />
             ))}
           </div>
-          <span className="text-xs font-medium text-slate-400">Google Review</span>
+          <span className="text-xs font-medium text-soft">Google Review</span>
         </div>
 
-        <p className="mt-5 flex-1 text-[0.95rem] leading-relaxed text-slate-600">
+        <p className="mt-5 flex-1 text-[0.95rem] leading-relaxed text-mist">
           &ldquo;{review.text}&rdquo;
         </p>
 
-        <div className="mt-6 border-t border-slate-100 pt-4">
-          <p className="font-display text-sm font-semibold text-ink">{review.name}</p>
+        <div className="mt-6 border-t border-hair pt-4">
+          <p className="font-display text-sm font-extrabold text-fg">{review.name}</p>
           {review.context ? (
-            <p className="mt-0.5 text-xs text-slate-500">{review.context}</p>
+            <p className="mt-0.5 text-xs text-soft">{review.context}</p>
           ) : null}
           {review.company ? (
-            <Badge tone="success" className="mt-3">
+            <Badge tone="brand" className="mt-3">
               <Briefcase className="h-3 w-3" aria-hidden />
               Now at {review.company}
             </Badge>

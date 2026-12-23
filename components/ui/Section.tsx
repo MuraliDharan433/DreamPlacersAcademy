@@ -10,9 +10,9 @@ interface SectionProps {
 }
 
 const tones: Record<NonNullable<SectionProps["tone"]>, string> = {
-  light: "bg-white text-ink",
-  muted: "bg-slate-50 text-ink",
-  dark: "bg-navy text-white",
+  light: "",
+  muted: "bg-page-muted",
+  dark: "on-dark brand-glow bg-midnight",
 };
 
 const sizes: Record<NonNullable<SectionProps["size"]>, string> = {

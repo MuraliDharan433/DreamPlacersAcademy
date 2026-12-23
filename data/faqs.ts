@@ -77,4 +77,18 @@ export const faqs: Faq[] = [
     answer:
       "Speak to your trainer — we will help you catch up, and where a session is recorded you will be given access to it. If you fall behind significantly, you can repeat that portion with a later batch.",
   },
+  {
+    id: "faq-011",
+    category: "Courses",
+    question: "Which course should I choose?",
+    answer:
+      "Start from the kind of work you would enjoy, not the course name. The course finder on our home page suggests one after three questions, and our team will talk it through with you on a call. If the course you ask for does not suit you, we will tell you.",
+  },
+  {
+    id: "faq-012",
+    category: "Courses",
+    question: "Will I get a certificate?",
+    answer:
+      "Yes, every course ends with a course completion certificate. In interviews you will be asked far more about the projects you built, so that is where most of your time goes.",
+  },
 ];

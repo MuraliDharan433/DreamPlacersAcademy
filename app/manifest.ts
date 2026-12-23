@@ -8,14 +8,14 @@ export default function manifest(): MetadataRoute.Manifest {
     description: siteConfig.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#1b4ed8",
+    background_color: "#06070d",
+    theme_color: "#06070d",
     lang: "en-IN",
     categories: ["education", "training"],
     icons: [
       {
-        src: "/assets/Images/Cricle Logo Image.png",
-        sizes: "256x256",
+        src: "/assets/Images/Logo Icon 192.png",
+        sizes: "192x192",
         type: "image/png",
       },
       {
@@ -23,6 +23,12 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
+      },
+      {
+        src: "/assets/Images/Logo Icon Maskable.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
   };

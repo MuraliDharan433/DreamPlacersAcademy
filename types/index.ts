@@ -41,7 +41,6 @@ export interface Course extends Entity {
   duration: string;
   level: CourseLevel;
   mode: CourseMode;
-  image: string;
   technologies: string[];
   highlights: string[];
   outcomes: string[];
@@ -104,7 +103,9 @@ export type IconName =
   | "rupee"
   | "binoculars"
   | "lightbulb"
-  | "target";
+  | "target"
+  | "clock"
+  | "wallet";
 
 export interface Feature extends Entity {
   icon: IconName;
@@ -114,6 +115,35 @@ export interface Feature extends Entity {
 
 /** Vision / Mission / Goals — same shape as Feature, different section. */
 export type Pillar = Feature;
+
+/** A question to ask before enrolling, our answer, and where to check it. */
+export interface EnrolmentCheck extends Entity {
+  question: string;
+  answer: string;
+  link: NavLink;
+}
+
+export interface GuideSection {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+}
+
+/** An advice article under /guides. */
+export interface Guide extends Entity {
+  slug: string;
+  title: string;
+  /** Meta description and list summary. Keep under 160 characters. */
+  description: string;
+  intro: string;
+  sections: GuideSection[];
+  courseSlugs: string[];
+}
+
+export interface PlacementStep extends Entity {
+  title: string;
+  description: string;
+}
 
 export interface JourneyStep extends Entity {
   step: number;
@@ -146,6 +176,10 @@ export interface SiteConfig {
     pincode?: string;
   };
   hours: string;
+  /** Map pin, from the Google Maps embed. */
+  geo: { latitude: number; longitude: number };
+  /** Content attribute of the Search Console HTML-tag verification, once issued. */
+  googleSiteVerification?: string;
   socials: { label: string; href: string }[];
 }
 

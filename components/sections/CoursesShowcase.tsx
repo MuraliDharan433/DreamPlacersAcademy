@@ -11,6 +11,7 @@ interface CoursesShowcaseProps {
   courses: Course[];
   eyebrow?: string;
   title?: string;
+  highlight?: string;
   description?: string;
   showViewAll?: boolean;
 }
@@ -18,8 +19,9 @@ interface CoursesShowcaseProps {
 export function CoursesShowcase({
   courses,
   eyebrow = "Find a Course",
-  title = "Popular Courses",
-  description = "Job-oriented programmes taught by trainers with real industry experience — each built around hands-on, real-time project work.",
+  title = "Three good places to start",
+  highlight = "places to start",
+  description = "One in development, one in testing, one in data. Every course is taught through projects, by trainers with industry experience.",
   showViewAll = true,
 }: CoursesShowcaseProps) {
   return (
@@ -29,6 +31,7 @@ export function CoursesShowcase({
           <SectionHeading
             eyebrow={eyebrow}
             title={title}
+            highlight={highlight}
             description={description}
           />
           {showViewAll ? (
@@ -44,7 +47,7 @@ export function CoursesShowcase({
         <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((course, index) => (
             <li key={course.id}>
-              <CourseCard course={course} index={index} priority={index < 3} />
+              <CourseCard course={course} index={index} />
             </li>
           ))}
         </ul>

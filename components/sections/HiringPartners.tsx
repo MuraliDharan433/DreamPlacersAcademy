@@ -2,7 +2,6 @@ import { Building2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { stats } from "@/data/stats";
 
 interface HiringPartnersProps {
   companies: string[];
@@ -15,11 +14,13 @@ interface HiringPartnersProps {
  * keyboard navigation.
  */
 export function HiringPartners({ companies }: HiringPartnersProps) {
+  if (companies.length === 0) return null;
+
   const track = [...companies, ...companies];
 
   return (
-    <section className="relative overflow-hidden border-y border-slate-200 bg-white py-12">
-      <div aria-hidden className="grid-lines-light absolute inset-0 opacity-40" />
+    <section className="relative overflow-hidden border-y border-line py-12">
+      <div aria-hidden className="grid-lines absolute inset-0 opacity-40" />
 
       <Container className="relative">
         <Reveal>
@@ -27,9 +28,8 @@ export function HiringPartners({ companies }: HiringPartnersProps) {
             <Eyebrow className="justify-center sm:justify-start">
               Where Our Students Get Hired
             </Eyebrow>
-            <p className="text-sm text-slate-500">
-              <span className="font-semibold text-ink">{stats.hiringCompanies}</span>{" "}
-              hiring companies across Chennai
+            <p className="text-sm text-soft">
+              Companies that have hired our students
             </p>
           </div>
         </Reveal>
@@ -45,9 +45,9 @@ export function HiringPartners({ companies }: HiringPartnersProps) {
             <span
               key={`${company}-${index}`}
               role="listitem"
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-6 py-3 text-sm font-medium text-slate-600 transition-colors duration-300 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+              className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-card px-6 py-3 text-sm font-medium text-mist transition-colors duration-300 hover:border-gold-500/70 hover:bg-tint hover:text-accent"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-brand-600 shadow-[var(--shadow-soft)]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-card text-accent shadow-[var(--shadow-soft)]">
                 <Building2 className="h-3.5 w-3.5" aria-hidden />
               </span>
               {company}

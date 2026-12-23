@@ -13,6 +13,8 @@ interface PlacementsPreviewProps {
 
 /** Homepage teaser for the full Placements page — recent outcomes, not the whole list. */
 export function PlacementsPreview({ placements }: PlacementsPreviewProps) {
+  if (placements.length === 0) return null;
+
   return (
     <Section tone="muted">
       <Container>

@@ -3,23 +3,18 @@ import type { IconName } from "@/types";
 
 /**
  * Single source of truth for the site's headline numbers, reused by the
- * hero's floating cards and the stats bar so a number is never hardcoded
+ * stats bar and the Placements page so a number is never hardcoded
  * twice and able to drift out of sync.
  *
- * `expertTrainers` and `studentRating` are placeholders — no real trainer
- * headcount or aggregate rating has been confirmed, and showing an invented
- * number here would be misleading advertising. Replace them with the real
- * figures (or remove those stats) before this goes live.
+ * ⚠️ `studentsTrained` and `studentsPlaced` must be confirmed by the academy
+ * against its own records before launch: the site invites students to check.
+ * Only add a rating, trainer count or partner count once it can be shown to
+ * someone who asks for proof.
  */
 export const stats = {
   studentsTrained: "1000+",
   studentsPlaced: "500+",
-  hiringCompanies: "50+",
   coursesOffered: String(courses.length),
-  /** ⚠️ Placeholder — replace with the real trainer count before launch. */
-  expertTrainers: "20+",
-  /** ⚠️ Placeholder — replace with a real aggregate rating before launch. */
-  studentRating: "4.9/5",
 };
 
 export interface TrustStat {
@@ -33,26 +28,26 @@ export interface TrustStat {
 export const trustStats: TrustStat[] = [
   {
     id: "stat-001",
-    icon: "users",
-    value: stats.expertTrainers,
-    label: "Expert Trainers",
+    icon: "graduationCap",
+    value: stats.studentsTrained,
+    label: "Students trained",
   },
   {
     id: "stat-002",
-    icon: "code",
-    value: stats.coursesOffered,
-    label: "Courses Offered",
+    icon: "briefcase",
+    value: stats.studentsPlaced,
+    label: "Students placed",
   },
   {
     id: "stat-003",
-    icon: "graduationCap",
-    value: stats.studentsTrained,
-    label: "Students Trained",
+    icon: "code",
+    value: stats.coursesOffered,
+    label: "Job-focused courses",
   },
   {
     id: "stat-004",
-    icon: "briefcase",
-    value: stats.studentsPlaced,
-    label: "Placements",
+    icon: "users",
+    value: "6 days",
+    label: "Open every week, 9 AM to 8 PM",
   },
 ];

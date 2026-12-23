@@ -2,23 +2,20 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
+type ButtonVariant = "primary" | "secondary";
 type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium " +
+  "inline-flex items-center justify-center gap-2 rounded-full font-bold " +
   "transition-[transform,background-color,color,box-shadow,border-color] duration-300 " +
   "ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform " +
   "hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-600 text-white shadow-[0_8px_24px_-8px_rgb(37_99_235/0.6)] hover:bg-brand-700",
+    "bg-gold-500 text-midnight shadow-[0_10px_30px_-10px_rgb(245_184_0/0.55)] hover:bg-gold-300",
   secondary:
-    "border border-slate-200 bg-white text-ink hover:border-slate-300 hover:bg-slate-50",
-  ghost: "text-ink hover:bg-slate-100",
-  inverse:
-    "border border-white/15 bg-white/10 text-white backdrop-blur-md hover:bg-white/20",
+    "border border-gold-500/60 bg-card text-fg hover:border-gold-500 hover:bg-tint",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -54,7 +51,7 @@ export function Button(props: ButtonProps) {
 
   if ("href" in props && props.href) {
     const { href, external, ...rest } = props as ButtonAsLink;
-    const isExternal = external ?? /^https?:|^mailto:|^tel:/.test(href);
+    const isExternal = external ?? /^https?:|^mailto:|^tel:|^#/.test(href);
 
     if (isExternal) {
       return (

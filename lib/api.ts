@@ -1,15 +1,20 @@
 import { courses } from "@/data/courses";
 import { faqs } from "@/data/faqs";
+import { guides } from "@/data/guides";
 import { learningJourney, pillars, whyChooseUs } from "@/data/features";
 import { placements } from "@/data/placements";
 import { reviews } from "@/data/reviews";
+import { enrolmentChecks, placementSteps } from "@/data/trust";
 import type {
   Course,
+  EnrolmentCheck,
   Faq,
   Feature,
+  Guide,
   JourneyStep,
   Pillar,
   Placement,
+  PlacementStep,
   Review,
 } from "@/types";
 
@@ -87,4 +92,21 @@ export async function getPlacements(): Promise<Placement[]> {
 
 export async function getReviews(): Promise<Review[]> {
   return resolve(reviews);
+}
+
+export async function getEnrolmentChecks(): Promise<EnrolmentCheck[]> {
+  return resolve(enrolmentChecks);
+}
+
+export async function getPlacementSteps(): Promise<PlacementStep[]> {
+  return resolve(placementSteps);
+}
+
+export async function getGuides(): Promise<Guide[]> {
+  return resolve(guides);
+}
+
+export async function getGuideBySlug(slug: string): Promise<Guide | null> {
+  const all = await getGuides();
+  return all.find((guide) => guide.slug === slug) ?? null;
 }

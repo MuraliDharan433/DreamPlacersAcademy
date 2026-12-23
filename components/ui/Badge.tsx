@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type BadgeTone = "neutral" | "brand" | "success" | "inverse";
+type BadgeTone = "neutral" | "brand";
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "border-slate-200 bg-slate-50 text-slate-600",
-  brand: "border-brand-100 bg-brand-50 text-brand-700",
-  success: "border-emerald-100 bg-emerald-50 text-emerald-700",
-  inverse: "border-white/15 bg-white/10 text-slate-200",
+  neutral: "border-hair bg-card text-mist",
+  brand: "border-line bg-tint text-accent",
 };
 
 interface BadgeProps {

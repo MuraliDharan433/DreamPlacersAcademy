@@ -43,14 +43,14 @@ export function CourseTracks({ tracks }: CourseTracksProps) {
         {tracks.map((track, index) => (
           <li key={track.name}>
             <MotionCard index={index}>
-              <article className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-brand-200">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition-colors duration-500 group-hover:bg-brand-600 group-hover:text-white">
+              <article className="flex h-full flex-col rounded-3xl border border-line bg-card p-7 shadow-[var(--shadow-soft)] transition-colors duration-500 group-hover:border-gold-500/70">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tint text-accent transition-colors duration-500 group-hover:bg-gold-500 group-hover:text-midnight">
                   <Layers className="h-5 w-5" aria-hidden />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">
+                <h3 className="mt-5 font-display text-lg font-extrabold text-fg">
                   {track.name}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-sm leading-relaxed text-mist">
                   {track.description}
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-2 pt-1">

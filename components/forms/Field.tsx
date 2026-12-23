@@ -12,9 +12,9 @@ interface FieldProps {
 }
 
 export const fieldControlClass =
-  "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-[0.95rem] " +
-  "text-ink placeholder:text-slate-400 transition-colors duration-300 " +
-  "focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 " +
+  "w-full rounded-2xl border border-hair bg-field px-4 py-3.5 text-[0.95rem] " +
+  "text-fg placeholder:text-soft transition-colors duration-300 " +
+  "focus:border-gold-500 focus:outline-none focus:ring-4 focus:ring-gold-500/20 " +
   "aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:ring-red-500/10";
 
 export function Field({
@@ -28,10 +28,10 @@ export function Field({
 }: FieldProps) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-sm font-medium text-fg">
         {label}
         {required ? (
-          <span className="ml-1 text-brand-600" aria-hidden>
+          <span className="ml-1 text-accent" aria-hidden>
             *
           </span>
         ) : null}
@@ -40,11 +40,11 @@ export function Field({
       {children}
 
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-xs text-red-600">
+        <p id={`${id}-error`} role="alert" className="text-xs text-red-300">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-xs text-slate-500">
+        <p id={`${id}-hint`} className="text-xs text-soft">
           {hint}
         </p>
       ) : null}

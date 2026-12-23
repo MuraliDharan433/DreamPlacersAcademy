@@ -13,6 +13,8 @@ interface ReviewsPreviewProps {
 
 /** Homepage teaser for the Google reviews shown in full on the Placements page. */
 export function ReviewsPreview({ reviews }: ReviewsPreviewProps) {
+  if (reviews.length === 0) return null;
+
   return (
     <Section>
       <Container>

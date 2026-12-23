@@ -1,27 +1,48 @@
 import type { Feature, JourneyStep, Pillar } from "@/types";
 
-/** "Why Choose Us" — copy carried over from the existing site. */
+/** "Why Choose Us": each point is a fact the student can check on day one. */
 export const whyChooseUs: Feature[] = [
   {
     id: "ftr-001",
-    icon: "shieldCheck",
-    title: "No Scam or Fraudulent",
+    icon: "rupee",
+    title: "One fee, told upfront",
     description:
-      "We ensure complete transparency and trust — no scams, no hidden charges, and no fraudulent activities. Your career journey is safe with us.",
+      "You hear the full amount before you enrol, and nothing is added to it later.",
   },
   {
     id: "ftr-002",
-    icon: "rupee",
-    title: "Nominal Fees",
+    icon: "wallet",
+    title: "Pay in instalments",
     description:
-      "We offer quality IT training at nominal fees, ensuring affordable learning opportunities without compromising on education or placement support.",
+      "Fees are kept affordable, and most courses can be split into instalments that we agree with you on the first call.",
   },
   {
     id: "ftr-003",
-    icon: "users",
-    title: "All Candidates",
+    icon: "graduationCap",
+    title: "Any degree is fine",
     description:
-      "We welcome all candidates — students, graduates, and professionals — to enhance their skills and build a successful career in the IT industry.",
+      "Arts, commerce, science or engineering. Most of our courses start from the basics and assume no coding background.",
+  },
+  {
+    id: "ftr-004",
+    icon: "users",
+    title: "Small batches",
+    description:
+      "Your trainer knows your name and sees your code. You can ask a question in class, or one to one afterwards.",
+  },
+  {
+    id: "ftr-005",
+    icon: "clock",
+    title: "Timings that fit your life",
+    description:
+      "Weekday and weekend batches, morning or evening, at our Chennai campus or live online.",
+  },
+  {
+    id: "ftr-006",
+    icon: "briefcase",
+    title: "Support until you are hired",
+    description:
+      "Resume help, mock interviews and interview guidance come with every course, and carry on after your last class.",
   },
 ];
 
@@ -36,7 +57,7 @@ export const learningJourney: JourneyStep[] = [
     step: 1,
     title: "Learn",
     description:
-      "Start from the fundamentals — no prior IT background assumed. Structured, job-oriented curriculum delivered live by trainers with real industry experience, in small batches so questions actually get answered.",
+      "Start with the basics in live classes, taught by trainers with industry experience. Batches are small, so your questions actually get answered.",
     duration: "Step 01",
   },
   {
@@ -44,7 +65,7 @@ export const learningJourney: JourneyStep[] = [
     step: 2,
     title: "Build",
     description:
-      "Apply every concept in a hands-on, real-time project the same week you learn it. By the end you have a portfolio of work you built yourself, not just notes from a slide deck.",
+      "Use each topic in a real-time project while it is still fresh. By the end you have a portfolio you built yourself and can explain line by line.",
     duration: "Step 02",
   },
   {
@@ -52,32 +73,32 @@ export const learningJourney: JourneyStep[] = [
     step: 3,
     title: "Get Placed",
     description:
-      "Resume preparation, mock interviews with real feedback, and interview guidance — plus introductions to hiring companies where a role matches your profile. Support continues until you are hired, not just until the course ends.",
+      "Resume preparation, mock interviews with honest feedback, and introductions to hiring companies where a role suits you. We keep supporting you after the course ends.",
     duration: "Step 03",
   },
 ];
 
-/** Vision, Mission and Goals from the existing About page. */
+/** Vision, Mission and Goals on the About page. */
 export const pillars: Pillar[] = [
   {
     id: "plr-001",
     icon: "binoculars",
     title: "Vision",
     description:
-      "To empower every learner with quality IT education, practical skills, and career success opportunities.",
+      "A first job in IT should depend on what you can do, not on which college you went to.",
   },
   {
     id: "plr-002",
     icon: "lightbulb",
     title: "Mission",
     description:
-      "To deliver quality IT education, hands-on training, and placement support for students' professional growth and success.",
+      "Teach practical skills through real projects, at a fee ordinary families can plan for, and support each student into work.",
   },
   {
     id: "plr-003",
     icon: "target",
     title: "Goals",
     description:
-      "To train students in latest IT technologies, enhance practical skills, and ensure successful placements in top companies.",
+      "Keep every course close to what employers ask for today, and send every student into interviews with work they can show.",
   },
 ];

@@ -2,14 +2,15 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { CoursesShowcase } from "@/components/sections/CoursesShowcase";
 import { LearningJourney } from "@/components/sections/LearningJourney";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { CallToAction } from "@/components/sections/CallToAction";
-import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
+import { CourseCompare } from "@/components/sections/CourseCompare";
+import { EnquirySection } from "@/components/sections/EnquirySection";
+import { breadcrumbJsonLd, courseListJsonLd, createMetadata } from "@/lib/seo";
 import { getCourses, getFaqs, getLearningJourney } from "@/lib/api";
 
 export const metadata = createMetadata({
   title: "IT Courses with Placement Support in Chennai",
   description:
-    "Job-oriented IT courses at Dream Placers Academy — Front-End (React/Angular/Next.js), Back-End, Full-Stack, UI/Mobile/API/Database Testing (Manual & Automation), DevOps/AWS, Data Analyst, AI & Machine Learning and UI/UX Design, each with hands-on projects and placement support.",
+    "Compare 11 IT courses in Chennai: full-stack, front-end, testing, DevOps, data analyst, AI and UI/UX. See duration, syllabus, projects and job roles.",
   path: "/courses",
 });
 
@@ -26,8 +27,8 @@ export default async function CoursesPage() {
     <>
       <PageHeader
         eyebrow="Find a Course"
-        title="Courses built around the job you want"
-        description="Eleven job-oriented programmes, each taught by trainers with real industry experience and built around hands-on, real-time project work. Not sure which one fits? Message us and we will help you choose honestly."
+        title="Courses built around the job you want" highlight="the job you want"
+        description="Eleven courses, from two months to six. Each page shows the syllabus, the projects you will build and the jobs you can apply for afterwards."
       />
 
       <CoursesShowcase
@@ -38,19 +39,21 @@ export default async function CoursesPage() {
         description="Every course includes practical project work, resume preparation and mock interviews as part of our placement support."
       />
 
+      <CourseCompare courses={courses} />
       <LearningJourney steps={journey} />
       <FaqSection faqs={courseFaqs} />
-      <CallToAction />
+      <EnquirySection />
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
+          __html: JSON.stringify([
+            courseListJsonLd(courses),
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
               { name: "Courses", path: "/courses" },
             ]),
-          ),
+          ]),
         }}
       />
     </>

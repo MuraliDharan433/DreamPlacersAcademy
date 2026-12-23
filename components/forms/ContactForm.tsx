@@ -18,7 +18,14 @@ import type { Course } from "@/types";
 
 interface ContactFormProps {
   courses: Pick<Course, "slug" | "title">[];
+  /** Name, number and course only, for the callback form inside other pages. */
+  compact?: boolean;
+  /** Course slug to preselect when the URL does not name one. */
+  defaultCourse?: string;
 }
+
+/** Lets someone enquire before they have picked a course. */
+const UNDECIDED = "undecided";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -53,9 +60,13 @@ async function submitEnquiry(
   }
 }
 
-export function ContactForm({ courses }: ContactFormProps) {
+export function ContactForm({
+  courses,
+  compact = false,
+  defaultCourse = "",
+}: ContactFormProps) {
   const searchParams = useSearchParams();
-  const presetCourse = searchParams.get("course") ?? "";
+  const presetCourse = searchParams.get("course") ?? defaultCourse;
 
   const [values, setValues] = useState<EnquiryFormValues>({
     ...emptyEnquiry,
@@ -86,7 +97,7 @@ export function ContactForm({ courses }: ContactFormProps) {
     try {
       const courseTitle =
         courses.find((course) => course.slug === values.course)?.title ??
-        values.course;
+        "Not sure yet, needs guidance";
 
       await submitEnquiry(values, courseTitle);
       setStatus("success");
@@ -100,7 +111,7 @@ export function ContactForm({ courses }: ContactFormProps) {
     errors[key] ? `${key}-error` : undefined;
 
   return (
-    <div className="relative rounded-3xl border border-slate-200 bg-white p-7 shadow-[var(--shadow-lift)] md:p-9">
+    <div className="relative on-light rounded-[1.75rem] border border-line bg-surface p-7 shadow-[var(--shadow-lift)] md:p-9">
       <AnimatePresence>
         {status === "success" ? (
           <motion.div
@@ -108,14 +119,14 @@ export function ContactForm({ courses }: ContactFormProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: premiumEase }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-3xl bg-white/97 p-8 text-center backdrop-blur-sm"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-3xl bg-surface p-8 text-center backdrop-blur-sm"
             role="status"
           >
-            <CheckCircle2 className="h-12 w-12 text-emerald-500" aria-hidden />
-            <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
+            <CheckCircle2 className="h-12 w-12 text-tick" aria-hidden />
+            <h3 className="font-display text-2xl font-extrabold text-fg">
               Thank you — we&apos;ve got your details
             </h3>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+            <p className="max-w-sm text-sm leading-relaxed text-mist">
               Our team will call you shortly to discuss the course, batch
               timings and fees. For a faster reply, message us on WhatsApp.
             </p>
@@ -126,11 +137,13 @@ export function ContactForm({ courses }: ContactFormProps) {
         ) : null}
       </AnimatePresence>
 
-      <h2 className="font-display text-xl font-semibold tracking-tight text-ink">
-        Share Your Details
+      <h2 className="font-display text-xl font-extrabold text-fg">
+        {compact ? "Request a call back" : "Share your details"}
       </h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Tell us how to reach you and which course interests you.
+      <p className="mt-2 text-sm text-mist">
+        {compact
+          ? "Three details, and we will ring you."
+          : "Tell us how to reach you and which course interests you."}
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-7 flex flex-col gap-5">
@@ -155,6 +168,7 @@ export function ContactForm({ courses }: ContactFormProps) {
             name="mobile"
             type="tel"
             autoComplete="tel"
+            inputMode="tel"
             placeholder="Enter your phone number"
             value={values.mobile}
             onChange={(event) => update("mobile", event.target.value)}
@@ -164,25 +178,27 @@ export function ContactForm({ courses }: ContactFormProps) {
           />
         </Field>
 
-        <Field
-          id="email"
-          label="Email"
-          error={errors.email}
-          hint="Optional — we will call you on the number above."
-        >
-          <input
+        {compact ? null : (
+          <Field
             id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={values.email}
-            onChange={(event) => update("email", event.target.value)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={describedBy("email")}
-            className={fieldControlClass}
-          />
-        </Field>
+            label="Email"
+            error={errors.email}
+            hint="Optional — we will call you on the number above."
+          >
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={values.email}
+              onChange={(event) => update("email", event.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={describedBy("email")}
+              className={fieldControlClass}
+            />
+          </Field>
+        )}
 
         <Field id="course" label="Course of Interest" required error={errors.course}>
           <select
@@ -195,6 +211,7 @@ export function ContactForm({ courses }: ContactFormProps) {
             className={fieldControlClass}
           >
             <option value="">Select a course</option>
+            <option value={UNDECIDED}>Not sure yet, help me choose</option>
             {courses.map((course) => (
               <option key={course.slug} value={course.slug}>
                 {course.title}
@@ -203,26 +220,28 @@ export function ContactForm({ courses }: ContactFormProps) {
           </select>
         </Field>
 
-        <Field
-          id="message"
-          label="Message"
-          hint="Optional. Tell us your background and what you are aiming for."
-        >
-          <textarea
+        {compact ? null : (
+          <Field
             id="message"
-            name="message"
-            rows={3}
-            placeholder="I'm a final-year student looking to move into development…"
-            value={values.message}
-            onChange={(event) => update("message", event.target.value)}
-            className={`${fieldControlClass} resize-y`}
-          />
-        </Field>
+            label="Message"
+            hint="Optional. Tell us your background and what you are aiming for."
+          >
+            <textarea
+              id="message"
+              name="message"
+              rows={3}
+              placeholder="I'm a final-year student looking to move into development…"
+              value={values.message}
+              onChange={(event) => update("message", event.target.value)}
+              className={`${fieldControlClass} resize-y`}
+            />
+          </Field>
+        )}
 
         {status === "error" ? (
           <p
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl bg-red-50 p-4 text-sm text-red-700"
+            className="flex items-start gap-2.5 rounded-xl bg-red-500/15 p-4 text-sm text-red-200"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <span>
@@ -254,14 +273,14 @@ export function ContactForm({ courses }: ContactFormProps) {
           ) : (
             <>
               <Send className="h-4 w-4" aria-hidden />
-              Submit
+              Request a call back
             </>
           )}
         </Button>
 
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="text-xs leading-relaxed text-soft">
           By submitting this form you agree to our{" "}
-          <a href="/privacy" className="text-brand-600 underline-offset-4 hover:underline">
+          <a href="/privacy" className="text-accent underline-offset-4 hover:underline">
             Privacy Policy
           </a>
           . We never share your details with third parties.
