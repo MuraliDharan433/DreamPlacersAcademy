@@ -18,8 +18,8 @@ interface CoursesShowcaseProps {
 export function CoursesShowcase({
   courses,
   eyebrow = "Find a Course",
-  title = "Popular Courses",
-  description = "Job-oriented programmes taught by trainers with real industry experience — each built around hands-on, real-time project work.",
+  title = "Three good places to start",
+  description = "One in development, one in testing, one in data. Every course is taught through projects, by trainers with industry experience.",
   showViewAll = true,
 }: CoursesShowcaseProps) {
   return (

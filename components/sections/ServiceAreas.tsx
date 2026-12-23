@@ -21,7 +21,7 @@ export function ServiceAreas() {
           <div>
             <SectionHeading
               eyebrow="Where We Are"
-              title="An IT training institute in the heart of Chennai"
+              title="An IT training institute near Velachery and Tambaram"
               description="Our campus is on Velachery Tambaram Main Road at Santhospuram, within easy reach of the southern suburbs. Students across Tamil Nadu join the same live sessions online."
             />
 

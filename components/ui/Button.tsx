@@ -54,7 +54,7 @@ export function Button(props: ButtonProps) {
 
   if ("href" in props && props.href) {
     const { href, external, ...rest } = props as ButtonAsLink;
-    const isExternal = external ?? /^https?:|^mailto:|^tel:/.test(href);
+    const isExternal = external ?? /^https?:|^mailto:|^tel:|^#/.test(href);
 
     if (isExternal) {
       return (

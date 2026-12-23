@@ -23,6 +23,14 @@ export const whatsappEnquiryHref = whatsappHref(
   whatsappMessage,
 );
 
+/** WhatsApp link that names the course, so the first reply can be specific. */
+export function courseWhatsappHref(courseTitle: string): string {
+  return whatsappHref(
+    siteConfig.whatsapp,
+    `Hello Dream Placers Academy, I'm interested in the ${courseTitle} course. Please share the fee and batch timings.`,
+  );
+}
+
 /** Splits a heading into words so each can be revealed independently. */
 export function splitWords(text: string): string[] {
   return text.split(" ").filter(Boolean);

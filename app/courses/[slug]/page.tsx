@@ -20,7 +20,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { CourseGlanceCard } from "@/components/sections/CourseGlanceCard";
 import { CourseTracks } from "@/components/sections/CourseTracks";
 import { TechStack } from "@/components/sections/TechStack";
-import { CallToAction } from "@/components/sections/CallToAction";
+import { EnquirySection } from "@/components/sections/EnquirySection";
 import { CourseCard } from "@/components/cards/CourseCard";
 import { CourseProjectCard } from "@/components/cards/CourseProjectCard";
 import {
@@ -31,7 +31,7 @@ import {
 } from "@/lib/seo";
 import { getCourseBySlug, getCourseSlugs, getRelatedCourses } from "@/lib/api";
 import { courseIncludes } from "@/data/courses";
-import { whatsappEnquiryHref } from "@/lib/utils";
+import { courseWhatsappHref } from "@/lib/utils";
 
 interface CoursePageProps {
   params: Promise<{ slug: string }>;
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: CoursePageProps) {
 
   return createMetadata({
     title: `${course.title} Course in Chennai`,
-    description: course.tagline,
+    description: `${course.title} course in Chennai, ${course.duration}. Learn ${course.technologies.slice(0, 3).join(", ")} through real projects, with placement support. Classroom or online.`,
     path: `/courses/${course.slug}`,
   });
 }
@@ -79,7 +79,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
     <>
       <PageHeader
         eyebrow={course.category}
-        title={course.title}
+        title={`${course.title} Course in Chennai`}
         description={course.tagline}
       >
         <div className="flex flex-col gap-8">
@@ -104,10 +104,10 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
           </ul>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button href={`/contact?course=${course.slug}`} size="lg">
-              Enquire about this course
+            <Button href="#enquire" size="lg">
+              Get the fee and batch dates
             </Button>
-            <Button href={whatsappEnquiryHref} variant="secondary" size="lg">
+            <Button href={courseWhatsappHref(course.title)} variant="secondary" size="lg">
               <MessageCircle className="h-4 w-4" aria-hidden />
               WhatsApp us
             </Button>
@@ -421,10 +421,7 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
         </Section>
       ) : null}
 
-      <CallToAction
-        title={`Interested in ${course.title}?`}
-        description="Message us on WhatsApp for the current fee, batch timings and start date — and we will tell you honestly whether this course fits your background."
-      />
+      <EnquirySection course={{ slug: course.slug, title: course.title }} />
 
       <script
         type="application/ld+json"

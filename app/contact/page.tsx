@@ -9,11 +9,11 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 import { getCourses } from "@/lib/api";
-import { mapsUrl, siteConfig } from "@/data/site";
+import { activeSocials, mapsUrl, siteConfig } from "@/data/site";
 import { telHref, whatsappEnquiryHref } from "@/lib/utils";
 
 export const metadata = createMetadata({
-  title: "Contact Us",
+  title: "Contact and Directions",
   description:
     "Get in touch with Dream Placers Academy in Chennai — call, WhatsApp or email us about courses, batch timings and fees, or visit our Santhospuram campus.",
   path: "/contact",
@@ -54,8 +54,8 @@ export default async function ContactPage() {
     <>
       <PageHeader
         eyebrow="Reach Out"
-        title="Get In Touch"
-        description="Get in touch with Dream Placers Academy to start your IT career journey. Our team is always ready to guide, support, and help you achieve your professional goals."
+        title="Talk to us first"
+        description="Call, message or walk in. We will go through the syllabus, batch timings and full fee with you, and tell you if a course is not the right fit."
       />
 
       <Section size="compact">
@@ -129,7 +129,7 @@ export default async function ContactPage() {
                 <div className="border-t border-slate-200 pt-8">
                   <h2 className="text-sm font-semibold text-ink">Follow us</h2>
                   <ul className="mt-4 flex gap-3">
-                    {siteConfig.socials.map((social) => {
+                    {activeSocials.map((social) => {
                       const Icon =
                         socialIcons[social.label as keyof typeof socialIcons];
 

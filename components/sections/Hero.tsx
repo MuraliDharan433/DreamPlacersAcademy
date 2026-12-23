@@ -2,20 +2,30 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight, Briefcase, GraduationCap, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, FolderCheck, MessagesSquare, PhoneCall, Users } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { RotatingText } from "@/components/ui/RotatingText";
 import { TextReveal } from "@/components/ui/TextReveal";
+import { TiltPanel } from "@/components/ui/TiltPanel";
 import { ScrollIndicator } from "@/components/sections/ScrollIndicator";
 import { HeroBackdrop } from "@/components/sections/HeroBackdrop";
 import { premiumEase } from "@/lib/motion";
-import { whatsappEnquiryHref } from "@/lib/utils";
-import { stats } from "@/data/stats";
+import { cn } from "@/lib/utils";
 
 const trustPoints = [
-  "Industry-expert trainers",
-  "Real-time projects",
-  "Dedicated placement support",
+  "Most courses need no coding background",
+  "Weekday, weekend and online batches",
+  "Full fee told upfront",
+];
+
+/** Job titles from the course data, cycled through under the headline. */
+const roles = [
+  "Full-Stack Developer",
+  "Test Engineer",
+  "Data Analyst",
+  "DevOps Engineer",
+  "UI/UX Designer",
 ];
 
 /**
@@ -25,21 +35,22 @@ const trustPoints = [
  */
 const heroFloatingCards = [
   {
-    icon: Briefcase,
-    value: stats.studentsPlaced,
-    label: "Successful Placements",
-    className: "left-0 top-8 sm:-left-6 sm:top-10",
+    icon: Users,
+    value: "Small batches",
+    label: "Your questions get answered",
+    // Phones have room for two cards without covering a face.
+    className: "hidden sm:flex sm:-left-6 sm:bottom-20",
   },
   {
-    icon: GraduationCap,
-    value: stats.studentsTrained,
-    label: "Students Trained",
+    icon: MessagesSquare,
+    value: "Mock interviews",
+    label: "With honest feedback",
     className: "right-0 -top-4 sm:-right-6 sm:top-0",
   },
   {
-    icon: Star,
-    value: stats.studentRating,
-    label: "Student Rating",
+    icon: FolderCheck,
+    value: "Real projects",
+    label: "Reviewed by your trainer",
     className: "bottom-8 right-2 sm:-bottom-6 sm:right-10",
   },
 ];
@@ -79,12 +90,22 @@ export function Hero() {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6, ease: premiumEase }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:mt-6 sm:text-lg md:text-xl"
+              transition={{ duration: 0.7, delay: 0.5, ease: premiumEase }}
+              className="mt-6 font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl"
             >
-              Learn the latest IT technologies from industry experts, gain hands-on
-              experience through real-time projects, and get placed in top companies
-              with dedicated career support.
+              Train to be a{" "}
+              <RotatingText items={roles} className="text-brand-600" />
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.6, ease: premiumEase }}
+              className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
+            >
+              Job-focused IT courses in Chennai and live online. Learn from trainers
+              with industry experience, build projects you can show, and get
+              interview support until you are hired.
             </motion.p>
 
             <motion.div
@@ -93,13 +114,13 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.75, ease: premiumEase }}
               className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center"
             >
-              <Button href={whatsappEnquiryHref} size="lg">
-                <MessageCircle className="h-4 w-4" aria-hidden />
-                Let&apos;s Start
-                <ArrowRight className="h-4 w-4" aria-hidden />
+              <Button href="#enquire" size="lg">
+                <PhoneCall className="h-4 w-4" aria-hidden />
+                Get a call back
               </Button>
-              <Button href="/courses" variant="secondary" size="lg">
-                Explore Courses
+              <Button href="#course-finder" variant="secondary" size="lg">
+                Find my course
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
             </motion.div>
 
@@ -129,16 +150,18 @@ export function Hero() {
               className="absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-br from-brand-200/60 via-brand-100/40 to-cyan-accent/10 blur-2xl"
             />
 
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white shadow-[var(--shadow-lift)] sm:rounded-[2.5rem]">
-              <Image
-                src="/assets/Images/Studets.png"
-                alt="Students at Dream Placers Academy learning together"
-                fill
-                priority
-                sizes="(min-width: 1024px) 45vw, 90vw"
-                className="object-cover"
-              />
-            </div>
+            <TiltPanel>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white bg-gradient-to-br from-brand-100 to-brand-300 shadow-[var(--shadow-lift)] sm:rounded-[2.5rem]">
+                <Image
+                  src="/assets/Images/Studets.png"
+                  alt="Three young people working together at a laptop"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 45vw, 90vw"
+                  className="object-cover"
+                />
+              </div>
+            </TiltPanel>
 
             {heroFloatingCards.map((card, index) => (
               <motion.div
@@ -150,13 +173,16 @@ export function Hero() {
                   delay: 1.0 + index * 0.15,
                   ease: premiumEase,
                 }}
-                className={`absolute z-10 flex items-center gap-3 rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur-sm ${card.className}`}
+                className={cn(
+                  "absolute z-10 flex items-center gap-3 rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur-sm",
+                  card.className,
+                )}
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                   <card.icon className="h-5 w-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="font-display text-lg font-bold leading-none text-ink">
+                  <p className="font-display text-[0.95rem] font-semibold leading-none text-ink">
                     {card.value}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">{card.label}</p>

@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   // Run `npm run lint` / `npm run typecheck` locally instead.
   eslint: { ignoreDuringBuilds: process.env.SKIP_BUILD_CHECKS === "1" },
   typescript: { ignoreBuildErrors: process.env.SKIP_BUILD_CHECKS === "1" },
+  // Pages of the old static site, so its Google results keep working.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],

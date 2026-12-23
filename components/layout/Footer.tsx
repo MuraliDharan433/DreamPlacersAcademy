@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/layout/Logo";
-import { footerNav, mapsUrl, siteConfig } from "@/data/site";
+import { activeSocials, footerNav, mapsUrl, siteConfig } from "@/data/site";
 import { formatAddress, telHref } from "@/lib/utils";
 
 export function Footer() {
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-navy text-slate-300">
       <div aria-hidden className="grid-lines absolute inset-0 opacity-40" />
 
-      <Container className="relative py-20">
+      <Container className="relative pb-32 pt-20 md:pb-20">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_2.6fr]">
           <div className="max-w-sm">
             <Logo tone="dark" />
@@ -84,7 +84,7 @@ export function Footer() {
             © {year} {siteConfig.name}. All rights reserved.
           </p>
           <ul className="flex flex-wrap items-center gap-5">
-            {siteConfig.socials.map((social) => (
+            {activeSocials.map((social) => (
               <li key={social.label}>
                 <a
                   href={social.href}

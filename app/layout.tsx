@@ -3,12 +3,15 @@ import { Inter, Sora } from "next/font/google";
 import "@/styles/globals.css";
 
 import { siteConfig } from "@/data/site";
-import { organizationJsonLd } from "@/lib/seo";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { BracketCursor } from "@/components/layout/BracketCursor";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,13 +29,17 @@ const sora = Sora({
 
 const title = "Best IT Training Institute in Chennai | Dream Placers Academy";
 
+/** Kept under 160 characters so Google shows it whole. */
+const description =
+  "IT training institute in Chennai near Velachery and Tambaram. Full-stack, testing, DevOps, data and UI/UX courses with real projects and placement support.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: title,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description,
   applicationName: siteConfig.name,
   keywords: [
     "best IT training institute in Chennai",
@@ -54,14 +61,12 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     title,
-    description:
-      "Job-oriented IT courses in Full-Stack, DevOps, Testing and Data Analytics with real placement support. Learn. Build. Get Placed.",
+    description,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description:
-      "Job-oriented IT courses in Full-Stack, DevOps, Testing and Data Analytics with real placement support in Chennai.",
+    description,
   },
   robots: {
     index: true,
@@ -74,11 +79,13 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: { google: siteConfig.googleSiteVerification },
   category: "education",
   other: {
     // Legacy geo tags. Minor signals today, but harmless and still parsed by
     // some local directories and aggregators.
     "geo.region": "IN-TN",
+    "geo.position": `${siteConfig.geo.latitude};${siteConfig.geo.longitude}`,
     "geo.placename": "Chennai, Tamil Nadu",
   },
 };
@@ -93,7 +100,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${sora.variable}`}>
       {/*
         suppressHydrationWarning: browser extensions (Grammarly, password
         managers, etc.) inject attributes like data-gr-ext-installed into
@@ -102,6 +109,10 @@ export default function RootLayout({
         children, so a genuine hydration bug in the tree still surfaces.
       */}
       <body className="antialiased" suppressHydrationWarning>
+        {/* Entrance animations start hidden; show everything if JS never runs. */}
+        <noscript>
+          <style>{`[style*="opacity:0"],.will-reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-sm focus:text-white"
@@ -110,18 +121,21 @@ export default function RootLayout({
         </a>
 
         <SmoothScrollProvider>
+          <ScrollProgress />
+          <BracketCursor />
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppButton />
           <ScrollToTopButton />
+          <MobileActionBar />
         </SmoothScrollProvider>
 
         <script
           type="application/ld+json"
           // Structured data is generated from our own config, never user input.
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd()),
+            __html: JSON.stringify([organizationJsonLd(), websiteJsonLd()]),
           }}
         />
       </body>

@@ -16,7 +16,6 @@ interface CourseCardProps {
 
 export function CourseCard({ course, index = 0, priority = false }: CourseCardProps) {
   const theme = getCourseTheme(course.category);
-  const chips = course.technologies.slice(0, 2);
 
   return (
     <MotionCard index={index}>
@@ -39,29 +38,6 @@ export function CourseCard({ course, index = 0, priority = false }: CourseCardPr
             )}
           >
             <theme.icon className="h-5 w-5" aria-hidden />
-          </span>
-
-          <ul className="absolute left-4 top-16 flex flex-col gap-2">
-            {chips.map((tech) => (
-              <li
-                key={tech}
-                className="flex items-center gap-2 rounded-lg border border-white bg-white/95 py-1.5 pl-1.5 pr-3 text-xs font-medium text-slate-700 shadow-[var(--shadow-soft)] backdrop-blur-sm"
-              >
-                <span
-                  className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[0.65rem] font-bold",
-                    theme.iconBadge,
-                  )}
-                >
-                  {tech.charAt(0).toUpperCase()}
-                </span>
-                {tech}
-              </li>
-            ))}
-          </ul>
-
-          <span className="absolute bottom-4 right-4 rounded-full border border-white bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-[var(--shadow-soft)] backdrop-blur-sm">
-            {course.level}
           </span>
         </div>
 

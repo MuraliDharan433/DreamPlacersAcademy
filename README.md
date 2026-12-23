@@ -36,8 +36,8 @@ npm run typecheck
 
 ## Pages
 
-`/` · `/about` · `/courses` · `/courses/[slug]` (6 courses) · `/faq` ·
-`/contact` · `/privacy` · `/terms`, plus `sitemap.xml`, `robots.txt` and a 404.
+`/` · `/about` · `/courses` · `/courses/[slug]` (11 courses) · `/placements` ·
+`/guides` · `/guides/[slug]` (3 guides) · `/faq` · `/contact` · `/privacy` · `/terms`, plus `sitemap.xml`, `robots.txt` and a 404.
 Every route is prerendered as static HTML.
 
 ## Structure
@@ -92,6 +92,9 @@ public/assets/Images/background/About Page Bg.webp
   `en-IN` locale, `max-image-preview:large` for Google, geo meta tags.
 - **Open Graph** — a generated 1200×630 card at `app/opengraph-image.tsx`,
   wired into every page through `createMetadata`.
+- **Guides** — `/guides` answers what students search for before they pick an
+  institute. Add articles in `data/guides.ts`; bump `contentUpdated` in
+  `data/site.ts` when copy changes so the sitemap reports it.
 - **Crawlability** — `sitemap.xml` (course pages weighted 0.8), `robots.txt`,
   `manifest.webmanifest`, one `<h1>` per page, alt text on every image.
 - **Local content** — the "Where We Are" section names the campus locality,
@@ -138,26 +141,36 @@ The enquiry form posts to your existing Formspree endpoint
 
 ## Before launch
 
+- **Point the domain here.** `dreamplacersacademy.com` still serves the old
+  GitHub Pages site. `siteConfig.url` has no `www` because the domain redirects
+  `www` to the bare name; keep that redirect on the new host.
+- **Confirm the numbers.** `1000+` trained and `500+` placed in `data/stats.ts`
+  need to match the academy's own records.
+- **Google Search Console** — paste the verification code into
+  `googleSiteVerification` in `data/site.ts`, deploy, then submit `sitemap.xml`.
 - **Social links** — Instagram and Facebook are `#` placeholders in
-  `data/site.ts`, carried over from the old site.
-- **Pincode** — deliberately left out of the address rather than guessed. Add it
-  to `data/site.ts` once confirmed.
-- **Privacy and Terms** — drafts. They avoid invented retention periods and
-  refund percentages, and point at your enrolment agreement for the binding
-  terms. Have them reviewed.
-- **FAQ answers** — drafted, and deliberately free of placement percentages or
-  guarantees. Add real figures only where you can back them.
+  `data/site.ts`. They stay hidden until they hold a real link.
+- **Pincode** — left out of the address rather than guessed.
+- **Privacy and Terms** — drafts. Have them reviewed.
 - **Course curricula, durations and levels** — drafted for the detail pages.
   Check them against what you actually teach.
 
-## Not built (deliberately)
+## Placements, reviews and hiring partners
 
-Testimonials, placement statistics, student projects and a photo gallery were
-part of the original brief but are **not** in this build, because there is no
-real data for them. Publishing invented student names, employers or salary
-figures for a real institute is a liability, not a design detail. Send real
-content and each section can be added — the card and section patterns are
-already in place.
+`data/placements.ts`, `data/reviews.ts` and `data/hiringPartners.ts` are empty
+on purpose. Each section stays hidden until its file has a real record, then
+appears on its own; the format is in the comment at the top of each file.
+Invented students, reviews or employers are a legal and reputational risk for a
+real institute, so only add what you can show proof of.
+
+## Enrolment features
+
+- **Course finder** — three questions to one course. Rules in `lib/courseFinder.ts`.
+- **Callback form** — `ContactForm` with `compact`, on the home, about, courses,
+  course, placements and guide pages through `EnquirySection`.
+- **Mobile action bar** — Call, WhatsApp and Enquire, on phones only.
+- **Bracket cursor** — `components/layout/BracketCursor.tsx`. Mouse users only,
+  off for reduced motion.
 
 ## Swapping static data for the REST API (Phase 2)
 

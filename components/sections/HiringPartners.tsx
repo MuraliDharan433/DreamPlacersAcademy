@@ -2,7 +2,6 @@ import { Building2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
-import { stats } from "@/data/stats";
 
 interface HiringPartnersProps {
   companies: string[];
@@ -15,6 +14,8 @@ interface HiringPartnersProps {
  * keyboard navigation.
  */
 export function HiringPartners({ companies }: HiringPartnersProps) {
+  if (companies.length === 0) return null;
+
   const track = [...companies, ...companies];
 
   return (
@@ -28,8 +29,7 @@ export function HiringPartners({ companies }: HiringPartnersProps) {
               Where Our Students Get Hired
             </Eyebrow>
             <p className="text-sm text-slate-500">
-              <span className="font-semibold text-ink">{stats.hiringCompanies}</span>{" "}
-              hiring companies across Chennai
+              Companies that have hired our students
             </p>
           </div>
         </Reveal>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 import { LenisContext } from "@/hooks/useLenis";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { gsap, ScrollTrigger } from "@/hooks/useGsap";
@@ -27,6 +28,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.6,
+      anchors: true,
     });
 
     instance.on("scroll", ScrollTrigger.update);
@@ -45,6 +47,8 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   }, [prefersReducedMotion]);
 
   return (
-    <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
+    <LenisContext.Provider value={lenis}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LenisContext.Provider>
   );
 }

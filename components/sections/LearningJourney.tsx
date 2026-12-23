@@ -64,8 +64,8 @@ export function LearningJourney({ steps }: LearningJourneyProps) {
         <SectionHeading
           tone="dark"
           eyebrow="How It Works"
-          title="From Learner to IT Professional"
-          description="Three stages, each with an outcome you can point at before the next one begins — the same path every one of our placed students has walked."
+          title="From first class to first job"
+          description="Three stages. Each one ends with something you can show before the next begins."
         />
 
         <div ref={scope} className="relative mt-20 pl-10 md:pl-0">

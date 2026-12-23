@@ -1,7 +1,7 @@
 import { CalendarDays, Clock, Layers, MessageCircle, Signal, Tag } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { batchFormats } from "@/data/courses";
-import { whatsappEnquiryHref } from "@/lib/utils";
+import { courseWhatsappHref } from "@/lib/utils";
 import type { Course } from "@/types";
 
 interface CourseGlanceCardProps {
@@ -59,10 +59,10 @@ export function CourseGlanceCard({ course }: CourseGlanceCardProps) {
         </div>
 
         <div className="mt-7 flex flex-col gap-3">
-          <Button href={`/contact?course=${course.slug}`} className="w-full">
-            Enquire about fees
+          <Button href="#enquire" className="w-full">
+            Ask for the fee
           </Button>
-          <Button href={whatsappEnquiryHref} variant="secondary" className="w-full">
+          <Button href={courseWhatsappHref(course.title)} variant="secondary" className="w-full">
             <MessageCircle className="h-4 w-4" aria-hidden />
             WhatsApp us
           </Button>
